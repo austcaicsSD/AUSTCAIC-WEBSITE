@@ -133,6 +133,23 @@ export default async function Home() {
       
       {/* ================= 1. HERO SECTION ================= */}
       <section className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex items-center justify-center pt-6 pb-20 sm:pt-4 sm:pb-24 overflow-hidden bg-white z-20 rounded-b-[3rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border-b border-gray-100">
+        {/* Subtle Hero Background Photo */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
+          aria-hidden="true"
+        >
+          <Image
+            src="https://tqwdwdfxckgkkggwvzha.supabase.co/storage/v1/object/public/gallery-images/IMG_0578.jpg"
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-center opacity-[0.26] blur-[1.5px] scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/15 to-white/45" />
+        </div>
+
         {/* Extracted client interactive cursor radial background */}
         <HeroBackground />
 
