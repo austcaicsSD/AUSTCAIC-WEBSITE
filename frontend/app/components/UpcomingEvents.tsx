@@ -3,13 +3,15 @@
 import type { EventData } from "../data/homepage";
 import EventCard from "./EventCard";
 import FadeIn from "./FadeIn";
+import FloatingTechIcons from "./FloatingTechIcons";
 
 export default function UpcomingEvents({ events }: { events: EventData[] }) {
   if (events.length === 0) return null;
 
   return (
     <section id="upcoming-events" className="py-28 px-6 relative z-20 bg-white">
-      <div className="max-w-6xl mx-auto">
+      <FloatingTechIcons variant="upcoming-events" />
+      <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
           <div className="text-center mb-16">
             <span className="px-4 py-1.5 rounded-full bg-brandPurple/10 border border-brandPurple/20 text-brandPurple text-xs font-black uppercase tracking-widest">

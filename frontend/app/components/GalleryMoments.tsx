@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import type { GalleryItemData } from "../data/homepage";
 import { defaultGalleryMoments } from "../data/homepage";
 import FadeIn from "./FadeIn";
+import FloatingTechIcons from "./FloatingTechIcons";
 
 export default function GalleryMoments({ items }: { items: GalleryItemData[] }) {
   // Merge database items with curated fallback moments so the carousel is always vibrant
@@ -129,7 +130,8 @@ export default function GalleryMoments({ items }: { items: GalleryItemData[] }) 
 
   return (
     <section className="py-28 px-6 relative z-20 bg-gray-50/50 border-b border-gray-100 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
+      <FloatingTechIcons variant="gallery" />
+      <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>

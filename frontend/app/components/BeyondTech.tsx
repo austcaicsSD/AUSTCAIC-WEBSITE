@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { memberAchievementsData, type MemberAchievementData } from "../data/homepage";
 import FadeIn from "./FadeIn";
+import FloatingTechIcons from "./FloatingTechIcons";
 
 export default function BeyondTech() {
   const [activePhoto, setActivePhoto] = useState<MemberAchievementData | null>(null);
@@ -30,7 +31,8 @@ export default function BeyondTech() {
 
   return (
     <section className="py-28 px-6 relative z-20 bg-white border-b border-gray-100">
-      <div className="max-w-6xl mx-auto">
+      <FloatingTechIcons variant="beyond-tech" />
+      <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
           <div className="text-center mb-16">
             <span className="px-4 py-1.5 rounded-full bg-brandPurple/10 border border-brandPurple/20 text-brandPurple text-xs font-black uppercase tracking-widest">

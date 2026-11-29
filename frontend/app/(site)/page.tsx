@@ -9,6 +9,7 @@ import RecentActivities from "@/app/components/RecentActivities";
 import BeyondTech from "@/app/components/BeyondTech";
 import GalleryMoments from "@/app/components/GalleryMoments";
 import SponsorsPartners from "@/app/components/SponsorsPartners";
+import FloatingTechIcons from "@/app/components/FloatingTechIcons";
 import { SPONSOR_TYPE_LABELS } from "@/lib/validation/sponsors";
 import { EVENT_CATEGORY_LABELS } from "@/lib/validation/events";
 import { prisma } from "@/lib/prisma";
@@ -273,6 +274,7 @@ export default async function Home() {
 
       {/* ================= 5. OUR JOURNEY (Timeline) ================= */}
       <section className="py-32 px-6 relative z-10">
+        <FloatingTechIcons variant="journey" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brandBlue/10 rounded-full blur-[100px] -z-10 mix-blend-multiply"></div>
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brandPurple/10 rounded-full blur-[100px] -z-10 mix-blend-multiply"></div>
 
@@ -382,6 +384,7 @@ export default async function Home() {
 
       {/* ================= 6. VISION & MISSION ================= */}
       <section className="py-40 px-6 relative z-10 overflow-hidden border-y border-gray-100 bg-white">
+        <FloatingTechIcons variant="vision-mission" />
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-brandBlue/20 rounded-full blur-[120px] pointer-events-none mix-blend-multiply animate-pulse"></div>
         <div
           className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-brandPurple/20 rounded-full blur-[120px] pointer-events-none mix-blend-multiply animate-pulse"
@@ -464,7 +467,8 @@ export default async function Home() {
 
       {/* ================= 8. FEATURED PROJECTS ================= */}
       <section className="py-32 px-6 relative z-20">
-        <div className="max-w-6xl mx-auto relative">
+        <FloatingTechIcons variant="featured-projects" />
+        <div className="max-w-6xl mx-auto relative z-10">
           <FadeIn>
             <div className="text-center mb-20">
               <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tighter">
