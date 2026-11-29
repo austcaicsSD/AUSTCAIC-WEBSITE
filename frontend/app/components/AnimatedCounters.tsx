@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { statisticsData } from "../data/homepage";
 import FadeIn from "./FadeIn";
+import FloatingTechIcons from "./FloatingTechIcons";
 
 function CounterItem({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   const [count, setCount] = useState(0);
@@ -83,7 +84,8 @@ export default function AnimatedCounters({ memberCount }: { memberCount: number 
 
   return (
     <section className="py-20 px-6 relative z-20 bg-gray-50/50">
-      <div className="max-w-6xl mx-auto">
+      <FloatingTechIcons variant="stats" />
+      <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
             {statisticsData.map((stat, i) => {

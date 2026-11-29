@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { ActivityData } from "../data/homepage";
 import FadeIn from "./FadeIn";
+import FloatingTechIcons from "./FloatingTechIcons";
 
 type CategoryFilter = "All" | "Workshop" | "Seminar" | "Webinar" | "Hackathon" | "Competition";
 
@@ -91,7 +92,8 @@ export default function RecentActivities({
 
   return (
     <section className="py-28 px-6 relative z-20 bg-gray-50/30 border-y border-gray-100">
-      <div className="max-w-6xl mx-auto">
+      <FloatingTechIcons variant="recent-activities" />
+      <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>

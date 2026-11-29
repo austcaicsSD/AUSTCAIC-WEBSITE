@@ -9,6 +9,7 @@ import RecentActivities from "@/app/components/RecentActivities";
 import BeyondTech from "@/app/components/BeyondTech";
 import GalleryMoments from "@/app/components/GalleryMoments";
 import SponsorsPartners from "@/app/components/SponsorsPartners";
+import FloatingTechIcons from "@/app/components/FloatingTechIcons";
 import { SPONSOR_TYPE_LABELS } from "@/lib/validation/sponsors";
 import { EVENT_CATEGORY_LABELS } from "@/lib/validation/events";
 import { prisma } from "@/lib/prisma";
@@ -131,7 +132,24 @@ export default async function Home() {
     <main className="relative w-full overflow-hidden bg-[#fafafa] text-gray-900 selection:bg-brandPurple/30 font-sans">
       
       {/* ================= 1. HERO SECTION ================= */}
-      <section className="relative min-h-screen flex items-center justify-center pt-10 overflow-hidden bg-white z-20 rounded-b-[3rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border-b border-gray-100">
+      <section className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex items-center justify-center pt-6 pb-20 sm:pt-4 sm:pb-24 overflow-hidden bg-white z-20 rounded-b-[3rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border-b border-gray-100">
+        {/* Subtle Hero Background Photo */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
+          aria-hidden="true"
+        >
+          <Image
+            src="https://tqwdwdfxckgkkggwvzha.supabase.co/storage/v1/object/public/gallery-images/IMG_0578.jpg"
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-center opacity-[0.26] blur-[1.5px] scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/15 to-white/45" />
+        </div>
+
         {/* Extracted client interactive cursor radial background */}
         <HeroBackground />
 
@@ -273,6 +291,7 @@ export default async function Home() {
 
       {/* ================= 5. OUR JOURNEY (Timeline) ================= */}
       <section className="py-32 px-6 relative z-10">
+        <FloatingTechIcons variant="journey" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brandBlue/10 rounded-full blur-[100px] -z-10 mix-blend-multiply"></div>
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brandPurple/10 rounded-full blur-[100px] -z-10 mix-blend-multiply"></div>
 
@@ -382,6 +401,7 @@ export default async function Home() {
 
       {/* ================= 6. VISION & MISSION ================= */}
       <section className="py-40 px-6 relative z-10 overflow-hidden border-y border-gray-100 bg-white">
+        <FloatingTechIcons variant="vision-mission" />
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-brandBlue/20 rounded-full blur-[120px] pointer-events-none mix-blend-multiply animate-pulse"></div>
         <div
           className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-brandPurple/20 rounded-full blur-[120px] pointer-events-none mix-blend-multiply animate-pulse"
@@ -464,7 +484,8 @@ export default async function Home() {
 
       {/* ================= 8. FEATURED PROJECTS ================= */}
       <section className="py-32 px-6 relative z-20">
-        <div className="max-w-6xl mx-auto relative">
+        <FloatingTechIcons variant="featured-projects" />
+        <div className="max-w-6xl mx-auto relative z-10">
           <FadeIn>
             <div className="text-center mb-20">
               <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tighter">

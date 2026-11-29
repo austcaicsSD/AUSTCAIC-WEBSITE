@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { sponsorInfoData, type SponsorData } from "../data/homepage";
 import FadeIn from "./FadeIn";
+import FloatingTechIcons from "./FloatingTechIcons";
 
 export default function SponsorsPartners({
   sponsors = [],
@@ -21,7 +22,8 @@ export default function SponsorsPartners({
 
   return (
     <section className="py-28 px-6 relative z-20 bg-white border-b border-gray-100">
-      <div className="max-w-6xl mx-auto">
+      <FloatingTechIcons variant="sponsors" />
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
           
           {/* Left Column: Call to Action Details */}
