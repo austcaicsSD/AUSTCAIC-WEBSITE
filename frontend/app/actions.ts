@@ -1,7 +1,9 @@
 "use server";
 
 import { Prisma } from "@prisma/client";
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { hashedIp, isRateLimited, recordAttempt } from "@/lib/rate-limit";
 import {
@@ -111,6 +113,8 @@ export async function loginMember(prevState: unknown, formData: FormData) {
       path: "/",
     });
 
+    revalidatePath("/", "layout");
+
     return { success: true, message: "Login successful!" };
   } catch (error) {
     console.error("Login error:", error);
@@ -119,4 +123,11 @@ export async function loginMember(prevState: unknown, formData: FormData) {
       message: "Something went wrong. Please try again.",
     };
   }
+}
+
+export async function logoutMember() {
+  const cookieStore = await cookies();
+  cookieStore.delete("austcaic_session");
+  revalidatePath("/", "layout");
+  redirect("/login");
 }
