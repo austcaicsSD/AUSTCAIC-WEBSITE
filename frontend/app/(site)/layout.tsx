@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import Footer from "@/app/components/Footer";
 import Navigation from "@/app/components/Navigation";
 import ScrollProgress from "@/app/components/ScrollProgress";
@@ -17,21 +18,36 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const rows = await prisma.panelMember.findMany({
-    distinct: ["semester"],
-    select: { semester: true },
-    orderBy: { semester: "desc" },
-  });
+  const sessionId = (await cookies()).get("austcaic_session")?.value;
+
+  const [rows, member] = await Promise.all([
+    prisma.panelMember.findMany({
+      distinct: ["semester"],
+      select: { semester: true },
+      orderBy: { semester: "desc" },
+    }),
+    sessionId
+      ? prisma.member.findUnique({
+          where: { id: sessionId },
+          select: { id: true, fullName: true },
+        })
+      : Promise.resolve(null),
+  ]);
 
   const panelSemesters = rows.map((r) => ({
     id: r.semester,
     label: semesterLabel(r.semester),
   }));
 
+  const currentMember = member ? { fullName: member.fullName } : null;
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-50 w-full group/nav">
-        <Navigation panelSemesters={panelSemesters} />
+        <Navigation
+          panelSemesters={panelSemesters}
+          currentMember={currentMember}
+        />
         <ScrollProgress />
       </header>
 
