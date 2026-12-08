@@ -246,35 +246,24 @@ export default async function DashboardPage() {
 
           <div className="px-6 sm:px-10 pb-8 sm:pb-10">
             {/* Overlapping Avatar + Identity Row */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-              <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5 min-w-0">
-                <div
-                  className="-mt-12 sm:-mt-14 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-brandBlue to-brandPurple text-white ring-4 ring-white shadow-xl flex items-center justify-center text-2xl sm:text-3xl font-black tracking-tight shrink-0 relative z-10 select-none"
-                  aria-hidden="true"
-                >
-                  {initials}
-                </div>
-
-                <div className="min-w-0 pt-1">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Active Member
-                  </div>
-                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-gray-950 break-words">
-                    {member.fullName}
-                  </h1>
-                  <p className="text-sm font-medium text-gray-500 mt-0.5">
-                    Welcome back to your AUST Cybersecurity &amp; AI Club profile.
-                  </p>
-                </div>
+            <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5 min-w-0">
+              <div
+                className="-mt-12 sm:-mt-14 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-brandBlue to-brandPurple text-white ring-4 ring-white shadow-xl flex items-center justify-center text-2xl sm:text-3xl font-black tracking-tight shrink-0 relative z-10 select-none"
+                aria-hidden="true"
+              >
+                {initials}
               </div>
 
-              <div className="shrink-0 self-start sm:self-end rounded-2xl border border-gray-200/80 bg-gray-50/90 px-4 py-2.5">
-                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                  Member ID
-                </p>
-                <p className="text-sm font-extrabold font-mono text-gray-900 mt-0.5">
-                  {member.memberId ?? "Pending"}
+              <div className="min-w-0 pt-1">
+                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  Active Member
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-gray-950 break-words">
+                  {member.fullName}
+                </h1>
+                <p className="text-sm font-medium text-gray-500 mt-0.5">
+                  Welcome back to your AUST Cybersecurity &amp; AI Club profile.
                 </p>
               </div>
             </div>

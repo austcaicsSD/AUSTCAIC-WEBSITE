@@ -18,16 +18,13 @@ export default function Loading() {
           <Skeleton className="h-28 sm:h-32 w-full rounded-none" />
 
           <div className="px-6 sm:px-10 pb-8 sm:pb-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-              <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5">
-                <Skeleton className="-mt-12 sm:-mt-14 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl ring-4 ring-white" />
-                <div className="space-y-2.5 pt-1">
-                  <Skeleton className="h-5 w-28 rounded-full" />
-                  <Skeleton className="h-8 w-56 sm:w-72" />
-                  <Skeleton className="h-4 w-64 sm:w-80" />
-                </div>
+            <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5">
+              <Skeleton className="-mt-12 sm:-mt-14 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl ring-4 ring-white" />
+              <div className="space-y-2.5 pt-1">
+                <Skeleton className="h-5 w-28 rounded-full" />
+                <Skeleton className="h-8 w-56 sm:w-72" />
+                <Skeleton className="h-4 w-64 sm:w-80" />
               </div>
-              <Skeleton className="h-14 w-40 rounded-2xl" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
