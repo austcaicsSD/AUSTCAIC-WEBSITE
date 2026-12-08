@@ -13,6 +13,12 @@ import FloatingTechIcons from "@/app/components/FloatingTechIcons";
 import { SPONSOR_TYPE_LABELS } from "@/lib/validation/sponsors";
 import { EVENT_CATEGORY_LABELS } from "@/lib/validation/events";
 import { prisma } from "@/lib/prisma";
+import Hero from "@/app/components/Hero";
+import TickerStrip from "@/app/components/TickerStrip";
+import TrackShowcase from "@/app/components/TrackShowcase";
+import MiniCTF from "@/app/components/MiniCTF";
+import WhyJoin from "@/app/components/WhyJoin";
+import FAQ from "@/app/components/FAQ";
 
 export const metadata: Metadata = {
   title: "AUSTCAIC | AUST Cybersecurity & AI Club — Secure. Innovate. Lead.",
@@ -278,7 +284,12 @@ export default async function Home() {
             ></path>
           </svg>
         </div>
-      </section>
+      </section> 
+<Hero memberCount={memberCount} />
+<TickerStrip />
+<WhyJoin />
+<TrackShowcase />
+<MiniCTF />
 
       {/* ================= 2. ANIMATED STATISTICS ================= */}
       <AnimatedCounters memberCount={memberCount} />
@@ -649,7 +660,7 @@ export default async function Home() {
 
       {/* ================= 10. SPONSORS & PARTNERS ================= */}
       <SponsorsPartners sponsors={sponsorItems} />
-
+<FAQ />
       {/* ================= 11. CALL TO ACTION ================= */}
       <section
         id="join-us"

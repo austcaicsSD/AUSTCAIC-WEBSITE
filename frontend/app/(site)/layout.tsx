@@ -4,6 +4,7 @@ import ScrollProgress from "@/app/components/ScrollProgress";
 import BackToTop from "@/app/components/BackToTop";
 import { prisma } from "@/lib/prisma";
 import { semesterLabel } from "@/lib/semester";
+import CommandPalette from "@/app/components/CommandPalette";
 
 // Nav semester list is read from the DB on every request so it is always
 // up-to-date. force-dynamic also prevents Next.js from statically prerendering
@@ -39,6 +40,7 @@ export default async function SiteLayout({
 
       <Footer />
       <BackToTop />
+      <CommandPalette />
     </div>
   );
 }

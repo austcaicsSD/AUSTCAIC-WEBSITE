@@ -94,4 +94,12 @@
     display: none;
   }
 }
+@keyframes caic-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
 
+.animate-marquee {
+  animation: caic-marquee 45s linear infinite;
+}
