@@ -36,7 +36,7 @@ const jsonLd = {
 
 export default function FAQ() {
   return (
-    <section className="relative z-20 border-b border-gray-100 bg-white px-6 py-28">
+    <section className="relative z-20 border-b border-gray-100 bg-white px-6 pt-6 pb-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="mx-auto max-w-3xl">
@@ -46,7 +46,7 @@ export default function FAQ() {
         </FadeIn>
 
         <FadeIn delay={100}>
-          <div className="mt-10 divide-y divide-gray-200 rounded-[2rem] border border-gray-200 bg-white">
+          <div className="mt-8 divide-y divide-gray-200 rounded-[2rem] border border-gray-200 bg-white">
             {FAQS.map((f) => (
               <details key={f.q} className="group px-6 py-5 sm:px-8">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-left text-base font-bold text-gray-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple sm:text-lg [&::-webkit-details-marker]:hidden">

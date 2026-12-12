@@ -7,7 +7,7 @@ import { PaletteHint } from "./CommandPalette";
 
 export default function Hero({ memberCount }: { memberCount: number }) {
   return (
-    <section className="relative z-20 flex min-h-[92vh] items-center overflow-hidden rounded-b-[3rem] border-b border-gray-100 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.03)]">
+    <section className="relative z-20 flex min-h-[80vh] items-center overflow-hidden rounded-b-[3rem] border-b border-gray-100 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.03)]">
       {/* Interactive network: move the cursor across it */}
       <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_90%_80%_at_50%_45%,#000_55%,transparent_100%)]">
         <NetworkCanvas />
@@ -15,7 +15,7 @@ export default function Hero({ memberCount }: { memberCount: number }) {
       <div className="pointer-events-none absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-brandBlue/15 blur-[110px]" />
       <div className="pointer-events-none absolute -right-24 bottom-1/4 h-96 w-96 rounded-full bg-brandPurple/15 blur-[110px]" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 pt-6 pb-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div>
           <FadeIn delay={100}>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-brandPurple/20 bg-white/70 px-4 py-2 text-sm font-bold text-gray-700 backdrop-blur-md">

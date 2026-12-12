@@ -91,11 +91,11 @@ export default function RecentActivities({
   };
 
   return (
-    <section className="py-28 px-6 relative z-20 bg-gray-50/30 border-y border-gray-100">
+   <section className="pt-8 pb-8 px-6 relative z-20 bg-gray-50/30 border-y border-gray-100">
       <FloatingTechIcons variant="recent-activities" />
       <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
             <div>
               <span className="px-4 py-1.5 rounded-full bg-brandBlue/10 border border-brandBlue/20 text-brandBlue text-xs font-black uppercase tracking-widest">
                 Our Activities

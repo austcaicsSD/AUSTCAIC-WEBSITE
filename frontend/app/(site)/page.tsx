@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import FadeIn from "@/app/components/FadeIn";
+import Hero from "@/app/components/Hero";
 import HeroBackground from "@/app/components/HeroBackground";
 import AnimatedCounters from "@/app/components/AnimatedCounters";
 import UpcomingEvents from "@/app/components/UpcomingEvents";
@@ -10,15 +11,14 @@ import BeyondTech from "@/app/components/BeyondTech";
 import GalleryMoments from "@/app/components/GalleryMoments";
 import SponsorsPartners from "@/app/components/SponsorsPartners";
 import FloatingTechIcons from "@/app/components/FloatingTechIcons";
+import TickerStrip from "@/app/components/TickerStrip";
+import SponsorMarquee from "@/app/components/SponsorMarquee";
+import WhyJoin from "@/app/components/WhyJoin";
+import MiniCTF from "@/app/components/MiniCTF";
+import FAQ from "@/app/components/FAQ";
 import { SPONSOR_TYPE_LABELS } from "@/lib/validation/sponsors";
 import { EVENT_CATEGORY_LABELS } from "@/lib/validation/events";
 import { prisma } from "@/lib/prisma";
-import Hero from "@/app/components/Hero";
-import TickerStrip from "@/app/components/TickerStrip";
-import TrackShowcase from "@/app/components/TrackShowcase";
-import MiniCTF from "@/app/components/MiniCTF";
-import WhyJoin from "@/app/components/WhyJoin";
-import FAQ from "@/app/components/FAQ";
 
 export const metadata: Metadata = {
   title: "AUSTCAIC | AUST Cybersecurity & AI Club — Secure. Innovate. Lead.",
@@ -36,7 +36,6 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-
 
 const galleryDateFormat = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -120,6 +119,7 @@ export default async function Home() {
     description: event.description,
     image: event.imageUrl ?? undefined,
   }));
+
   const galleryItems = galleryMoments.map((moment) => ({
     id: moment.id,
     title: moment.title,
@@ -127,6 +127,7 @@ export default async function Home() {
     description: moment.description ?? undefined,
     image: moment.imageUrl ?? undefined,
   }));
+
   const sponsorItems = sponsors.map((sponsor) => ({
     id: sponsor.id,
     name: sponsor.name,
@@ -134,11 +135,11 @@ export default async function Home() {
     imageUrl: sponsor.imageUrl,
     websiteUrl: sponsor.websiteUrl,
   }));
+
   return (
     <main className="relative w-full overflow-hidden bg-[#fafafa] text-gray-900 selection:bg-brandPurple/30 font-sans">
-      
       {/* ================= 1. HERO SECTION ================= */}
-      <section className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex items-center justify-center pt-6 pb-20 sm:pt-4 sm:pb-24 overflow-hidden bg-white z-20 rounded-b-[3rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border-b border-gray-100">
+      <section className="relative min-h-[calc(85svh-4rem)] sm:min-h-[calc(85svh-5rem)] flex items-center justify-center pt-6 pb-14 sm:pt-4 sm:pb-16 overflow-hidden bg-white z-20 rounded-b-[3rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border-b border-gray-100">
         {/* Subtle Hero Background Photo */}
         <div
           className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
@@ -218,16 +219,16 @@ export default async function Home() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tighter mb-6 text-gray-900 leading-[1.1]">
               <span className="block drop-shadow-sm">AUST Cybersecurity</span>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-brandBlue via-brandPurple to-brandBlue animate-gradient-x drop-shadow-sm">
-                & AI Club
+                &amp; AI Club
               </span>
             </h1>
           </FadeIn>
 
           <FadeIn delay={500}>
-            <p className="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-600 mb-4 max-w-2xl mx-auto font-medium leading-relaxed">
               Secure. Innovate. Lead.
             </p>
-            <p className="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto font-medium leading-relaxed">
               Join the community shaping the future of security and artificial
               intelligence.
             </p>
@@ -268,7 +269,7 @@ export default async function Home() {
           </FadeIn>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-brandBlue z-10">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce text-brandBlue z-10">
           <svg
             className="w-8 h-8"
             fill="none"
@@ -284,13 +285,16 @@ export default async function Home() {
             ></path>
           </svg>
         </div>
-      </section> 
+      </section>
+
+      {/* ================= 1b. SPONSOR SLIDER (topic ticker when there are no sponsors) ================= */}
+      {sponsorItems.length > 0 ? (
+        <SponsorMarquee sponsors={sponsorItems} />
+      ) : (
+        <TickerStrip />
+      )}
 <Hero memberCount={memberCount} />
 <TickerStrip />
-<WhyJoin />
-<TrackShowcase />
-<MiniCTF />
-
       {/* ================= 2. ANIMATED STATISTICS ================= */}
       <AnimatedCounters memberCount={memberCount} />
 
@@ -301,14 +305,14 @@ export default async function Home() {
       <RecentActivities activities={activityItems} />
 
       {/* ================= 5. OUR JOURNEY (Timeline) ================= */}
-      <section className="py-32 px-6 relative z-10">
+      <section className="pt-2 pb-8 px-6 relative z-10">
         <FloatingTechIcons variant="journey" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brandBlue/10 rounded-full blur-[100px] -z-10 mix-blend-multiply"></div>
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brandPurple/10 rounded-full blur-[100px] -z-10 mix-blend-multiply"></div>
 
         <div className="max-w-5xl mx-auto relative z-10">
           <FadeIn>
-            <div className="text-center mb-24">
+            <div className="text-center mb-14">
               <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tighter">
                 Our{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brandBlue to-brandPurple">
@@ -322,7 +326,7 @@ export default async function Home() {
             {/* Glowing Gradient Center Line */}
             <div className="absolute left-8 md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-brandBlue/20 via-brandPurple/50 to-brandBlue/20 -translate-x-1/2 rounded-full hidden md:block" aria-hidden="true"></div>
 
-            <div className="space-y-16 md:space-y-24">
+            <div className="space-y-10 md:space-y-14">
               {/* Node 1 */}
               <FadeIn direction="left" delay={100}>
                 <div className="relative flex flex-col md:flex-row items-center justify-between group">
@@ -356,7 +360,7 @@ export default async function Home() {
                 <div className="relative flex flex-col md:flex-row-reverse items-center justify-between group">
                   <div className="md:w-5/12 text-left hidden md:block pl-12">
                     <h3 className="text-3xl font-black text-gray-900 mb-2 group-hover:text-brandPurple transition-colors duration-300">
-                      Growth & Execution
+                      Growth &amp; Execution
                     </h3>
                     <p className="text-gray-500 text-lg">
                       Expanding our horizons.
@@ -367,7 +371,7 @@ export default async function Home() {
                     <div className="p-8 bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(139,92,246,0.1)] hover:-translate-y-1 transition-all duration-500">
                       <span className="inline-block px-4 py-1.5 bg-brandPurple/10 text-brandPurple font-bold rounded-full mb-4 text-sm tracking-widest" aria-hidden="true"></span>
                       <h3 className="text-2xl font-bold text-gray-900 mb-3 md:hidden">
-                        Growth & Execution
+                        Growth &amp; Execution
                       </h3>
                       <p className="text-gray-600 leading-relaxed">
                         Expanded our resource base, hosted university-wide tech
@@ -411,7 +415,7 @@ export default async function Home() {
       </section>
 
       {/* ================= 6. VISION & MISSION ================= */}
-      <section className="py-40 px-6 relative z-10 overflow-hidden border-y border-gray-100 bg-white">
+      <section className="py-10 px-6 relative z-10 overflow-hidden border-y border-gray-100 bg-white">
         <FloatingTechIcons variant="vision-mission" />
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-brandBlue/20 rounded-full blur-[120px] pointer-events-none mix-blend-multiply animate-pulse"></div>
         <div
@@ -419,7 +423,7 @@ export default async function Home() {
           style={{ animationDelay: "2s" }}
         ></div>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 relative z-10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
           <FadeIn delay={100} direction="up">
             <div className="group bg-white/40 backdrop-blur-3xl p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(29,78,216,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-brandBlue/10 rounded-bl-[100px] -z-10 group-hover:scale-150 transition-transform duration-700"></div>
@@ -493,12 +497,19 @@ export default async function Home() {
       {/* ================= 7. BEYOND TECH / CULTURAL ================= */}
       <BeyondTech />
 
-      {/* ================= 8. FEATURED PROJECTS ================= */}
-      <section className="py-32 px-6 relative z-20">
+      {/* ================= 8. GALLERY / MOMENTS ================= */}
+      <GalleryMoments items={galleryItems} />
+
+      {/* ================= 9. WHAT YOU GET, TRACKS, MINI CTF ================= */}
+      <WhyJoin />
+      <MiniCTF />
+
+      {/* ================= 10. FEATURED PROJECTS ================= */}
+      <section className="pt-6 pb-8 px-6 relative z-20">
         <FloatingTechIcons variant="featured-projects" />
         <div className="max-w-6xl mx-auto relative z-10">
           <FadeIn>
-            <div className="text-center mb-20">
+            <div className="text-center mb-12">
               <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tighter">
                 Featured{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brandBlue to-brandPurple">
@@ -655,16 +666,16 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ================= 9. GALLERY / MOMENTS ================= */}
-      <GalleryMoments items={galleryItems} />
-
-      {/* ================= 10. SPONSORS & PARTNERS ================= */}
+      {/* ================= 11. SPONSORS & PARTNERS ================= */}
       <SponsorsPartners sponsors={sponsorItems} />
-<FAQ />
-      {/* ================= 11. CALL TO ACTION ================= */}
+
+      {/* ================= 12. FAQ ================= */}
+      <FAQ />
+
+      {/* ================= 13. CALL TO ACTION ================= */}
       <section
         id="join-us"
-        className="py-24 px-6 relative overflow-hidden bg-gradient-to-br from-brandBlue to-brandPurple text-white z-20"
+        className="py-10 px-6 relative overflow-hidden bg-gradient-to-br from-brandBlue to-brandPurple text-white z-20"
       >
         <div className="absolute inset-0 bg-[url('/patterns/cubes.png')] opacity-10 mix-blend-overlay" aria-hidden="true"></div>
 

@@ -5,10 +5,10 @@ const card =
 
 export default function WhyJoin() {
   return (
-    <section className="relative z-20 bg-gray-50/60 px-6 py-28">
+    <section className="relative z-20 bg-gray-50/60 px-6 pt-6 pb-8">
       <div className="mx-auto max-w-6xl">
         <FadeIn>
-          <div className="mb-14 max-w-2xl">
+          <div className="mb-6 max-w-2xl">
             <h2 className="text-4xl font-black tracking-tighter text-gray-950 md:text-5xl">
               What you get from the club
             </h2>
