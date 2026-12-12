@@ -104,7 +104,7 @@ export default function AnimatedCounters() {
       : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
 
   return (
-    <section className="py-20 px-6 relative z-20 bg-gray-50/50">
+    <section className="pt-12 pb-4 px-6 relative z-20 bg-gray-50/50">
       <FloatingTechIcons variant="stats" />
       <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>

@@ -22,7 +22,7 @@ export default function MiniCTF() {
   const solved = decoded === PLAIN;
 
   return (
-    <section id="mini-ctf" className="relative z-20 scroll-mt-24 border-y border-gray-100 bg-gray-50/60 px-6 py-28">
+    <section id="mini-ctf" className="relative z-20 scroll-mt-24 border-y border-gray-100 bg-gray-50/60 px-6 pt-6 pb-8">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <FadeIn>
           <div>

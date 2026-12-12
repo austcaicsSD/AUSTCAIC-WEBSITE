@@ -30,7 +30,7 @@ export default function BeyondTech() {
   }, [activePhoto]);
 
   return (
-    <section className="py-28 px-6 relative z-20 bg-white border-b border-gray-100">
+    <section className="pt-8 pb-8 px-6 relative z-20 bg-white border-b border-gray-100">
       <FloatingTechIcons variant="beyond-tech" />
       <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
