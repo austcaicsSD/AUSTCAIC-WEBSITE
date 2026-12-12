@@ -4,6 +4,9 @@ import type { Metadata } from "next";
 import FadeIn from "@/app/components/FadeIn";
 import HeroBackground from "@/app/components/HeroBackground";
 import AnimatedCounters from "@/app/components/AnimatedCounters";
+import HandsOnWeekends, {
+  HandsOnWeekendsBanner,
+} from "@/app/components/HandsOnWeekends";
 import UpcomingEvents from "@/app/components/UpcomingEvents";
 import RecentActivities from "@/app/components/RecentActivities";
 import BeyondTech from "@/app/components/BeyondTech";
@@ -36,7 +39,6 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-
 
 const galleryDateFormat = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -97,7 +99,9 @@ export default async function Home() {
     category: EVENT_CATEGORY_LABELS[event.category],
     date: eventDateFormat.format(event.startsAt),
     time: event.endsAt
-      ? `${eventTimeFormat.format(event.startsAt)} - ${eventTimeFormat.format(event.endsAt)}`
+      ? `${eventTimeFormat.format(event.startsAt)} - ${eventTimeFormat.format(
+          event.endsAt
+        )}`
       : eventTimeFormat.format(event.startsAt),
     venue: event.venue ?? "To be announced",
     speaker: event.speaker ?? undefined,
@@ -108,8 +112,8 @@ export default async function Home() {
     status: (event.registrationClosed
       ? "Closed"
       : event.registrationUrl
-        ? "Open"
-        : "Upcoming") as "Open" | "Upcoming" | "Closed",
+      ? "Open"
+      : "Upcoming") as "Open" | "Upcoming" | "Closed",
   }));
 
   const activityItems = pastEvents.map((event) => ({
@@ -120,6 +124,7 @@ export default async function Home() {
     description: event.description,
     image: event.imageUrl ?? undefined,
   }));
+
   const galleryItems = galleryMoments.map((moment) => ({
     id: moment.id,
     title: moment.title,
@@ -127,6 +132,7 @@ export default async function Home() {
     description: moment.description ?? undefined,
     image: moment.imageUrl ?? undefined,
   }));
+
   const sponsorItems = sponsors.map((sponsor) => ({
     id: sponsor.id,
     name: sponsor.name,
@@ -134,9 +140,12 @@ export default async function Home() {
     imageUrl: sponsor.imageUrl,
     websiteUrl: sponsor.websiteUrl,
   }));
+
   return (
     <main className="relative w-full overflow-hidden bg-[#fafafa] text-gray-900 selection:bg-brandPurple/30 font-sans">
-      
+      {/* ================= TOP ANNOUNCEMENT BANNER ================= */}
+      <HandsOnWeekendsBanner />
+
       {/* ================= 1. HERO SECTION ================= */}
       <section className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex items-center justify-center pt-6 pb-20 sm:pt-4 sm:pb-24 overflow-hidden bg-white z-20 rounded-b-[3rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border-b border-gray-100">
         {/* Subtle Hero Background Photo */}
@@ -190,7 +199,7 @@ export default async function Home() {
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth="1"
-              d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
+              d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l-2-1v-2.5"
             ></path>
           </svg>
         </div>
@@ -284,15 +293,19 @@ export default async function Home() {
             ></path>
           </svg>
         </div>
-      </section> 
-<Hero memberCount={memberCount} />
-<TickerStrip />
-<WhyJoin />
-<TrackShowcase />
-<MiniCTF />
+      </section>
+
+      <Hero memberCount={memberCount} />
+      <TickerStrip />
+      <WhyJoin />
+      <TrackShowcase />
+      <MiniCTF />
 
       {/* ================= 2. ANIMATED STATISTICS ================= */}
-      <AnimatedCounters memberCount={memberCount} />
+      <AnimatedCounters />
+
+      {/* ================= HANDS-ON WEEKENDS HIGHLIGHT ================= */}
+      <HandsOnWeekends />
 
       {/* ================= 3. UPCOMING EVENTS ================= */}
       <UpcomingEvents events={eventItems} />
@@ -320,7 +333,10 @@ export default async function Home() {
 
           <div className="relative">
             {/* Glowing Gradient Center Line */}
-            <div className="absolute left-8 md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-brandBlue/20 via-brandPurple/50 to-brandBlue/20 -translate-x-1/2 rounded-full hidden md:block" aria-hidden="true"></div>
+            <div
+              className="absolute left-8 md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-brandBlue/20 via-brandPurple/50 to-brandBlue/20 -translate-x-1/2 rounded-full hidden md:block"
+              aria-hidden="true"
+            ></div>
 
             <div className="space-y-16 md:space-y-24">
               {/* Node 1 */}
@@ -334,10 +350,16 @@ export default async function Home() {
                       Foundation of the tech hub.
                     </p>
                   </div>
-                  <div className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-brandBlue group-hover:shadow-[0_0_20px_rgba(29,78,216,0.4)] transition-all duration-500 z-10" aria-hidden="true"></div>
+                  <div
+                    className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-brandBlue group-hover:shadow-[0_0_20px_rgba(29,78,216,0.4)] transition-all duration-500 z-10"
+                    aria-hidden="true"
+                  ></div>
                   <div className="md:w-5/12 pl-16 md:pl-12 w-full">
                     <div className="p-8 bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(29,78,216,0.1)] hover:-translate-y-1 transition-all duration-500">
-                      <span className="inline-block px-4 py-1.5 bg-brandBlue/10 text-brandBlue font-bold rounded-full mb-4 text-sm tracking-widest" aria-hidden="true"></span>
+                      <span
+                        className="inline-block px-4 py-1.5 bg-brandBlue/10 text-brandBlue font-bold rounded-full mb-4 text-sm tracking-widest"
+                        aria-hidden="true"
+                      ></span>
                       <h3 className="text-2xl font-bold text-gray-900 mb-3 md:hidden">
                         The Inception
                       </h3>
@@ -362,10 +384,16 @@ export default async function Home() {
                       Expanding our horizons.
                     </p>
                   </div>
-                  <div className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-brandPurple group-hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all duration-500 z-10" aria-hidden="true"></div>
+                  <div
+                    className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-brandPurple group-hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all duration-500 z-10"
+                    aria-hidden="true"
+                  ></div>
                   <div className="md:w-5/12 pl-16 md:pr-12 md:pl-0 w-full text-left md:text-right">
                     <div className="p-8 bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(139,92,246,0.1)] hover:-translate-y-1 transition-all duration-500">
-                      <span className="inline-block px-4 py-1.5 bg-brandPurple/10 text-brandPurple font-bold rounded-full mb-4 text-sm tracking-widest" aria-hidden="true"></span>
+                      <span
+                        className="inline-block px-4 py-1.5 bg-brandPurple/10 text-brandPurple font-bold rounded-full mb-4 text-sm tracking-widest"
+                        aria-hidden="true"
+                      ></span>
                       <h3 className="text-2xl font-bold text-gray-900 mb-3 md:hidden">
                         Growth & Execution
                       </h3>
@@ -388,7 +416,10 @@ export default async function Home() {
                     </h3>
                     <p className="text-gray-500 text-lg">Building a legacy.</p>
                   </div>
-                  <div className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-blue-500 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all duration-500 z-10" aria-hidden="true"></div>
+                  <div
+                    className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-blue-500 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all duration-500 z-10"
+                    aria-hidden="true"
+                  ></div>
                   <div className="md:w-5/12 pl-16 md:pl-12 w-full">
                     <div className="p-8 bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(59,130,246,0.1)] hover:-translate-y-1 transition-all duration-500">
                       <span className="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 font-bold rounded-full mb-4 text-sm tracking-widest">
@@ -399,7 +430,7 @@ export default async function Home() {
                       </h3>
                       <p className="text-gray-600 leading-relaxed">
                         Integrating deep learning research and advanced network
-                        security labs, building a legacy of innovators.
+                        security workshops, building a legacy of innovators.
                       </p>
                     </div>
                   </div>
@@ -660,13 +691,18 @@ export default async function Home() {
 
       {/* ================= 10. SPONSORS & PARTNERS ================= */}
       <SponsorsPartners sponsors={sponsorItems} />
-<FAQ />
+
+      <FAQ />
+
       {/* ================= 11. CALL TO ACTION ================= */}
       <section
         id="join-us"
         className="py-24 px-6 relative overflow-hidden bg-gradient-to-br from-brandBlue to-brandPurple text-white z-20"
       >
-        <div className="absolute inset-0 bg-[url('/patterns/cubes.png')] opacity-10 mix-blend-overlay" aria-hidden="true"></div>
+        <div
+          className="absolute inset-0 bg-[url('/patterns/cubes.png')] opacity-10 mix-blend-overlay"
+          aria-hidden="true"
+        ></div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
           <FadeIn>
