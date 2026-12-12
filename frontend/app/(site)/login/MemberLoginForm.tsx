@@ -16,6 +16,7 @@ export default function MemberLoginForm() {
   useEffect(() => {
     if (state?.success) {
       router.push("/profile");
+      router.refresh();
     }
   }, [state, router]);
 

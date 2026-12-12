@@ -5,7 +5,15 @@ import { statisticsData } from "../data/homepage";
 import FadeIn from "./FadeIn";
 import FloatingTechIcons from "./FloatingTechIcons";
 
-function CounterItem({ value, suffix, label }: { value: number; suffix: string; label: string }) {
+function CounterItem({
+  value,
+  suffix,
+  label,
+}: {
+  value: number;
+  suffix: string;
+  label: string;
+}) {
   const [count, setCount] = useState(0);
   const elementRef = useRef<HTMLDivElement>(null);
   const [isIntersecting, setIsIntersecting] = useState(false);
@@ -30,7 +38,9 @@ function CounterItem({ value, suffix, label }: { value: number; suffix: string; 
   useEffect(() => {
     if (!isIntersecting) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     if (prefersReducedMotion) {
       const frame = requestAnimationFrame(() => setCount(value));
       return () => cancelAnimationFrame(frame);
@@ -43,7 +53,7 @@ function CounterItem({ value, suffix, label }: { value: number; suffix: string; 
     const animate = (currentTime: number) => {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      
+
       // Ease out quad
       const easeProgress = progress * (2 - progress);
       const currentVal = Math.floor(easeProgress * value);
@@ -79,26 +89,34 @@ function CounterItem({ value, suffix, label }: { value: number; suffix: string; 
   );
 }
 
-export default function AnimatedCounters({ memberCount }: { memberCount: number }) {
-  if (!statisticsData || statisticsData.length === 0) return null;
+export default function AnimatedCounters() {
+  const visibleStats = (statisticsData ?? []).filter(
+    (stat) => stat.label !== "General Members"
+  );
+
+  if (visibleStats.length === 0) return null;
+
+  const gridColsClass =
+    visibleStats.length === 3
+      ? "grid-cols-1 sm:grid-cols-3"
+      : visibleStats.length === 2
+      ? "grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto"
+      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
 
   return (
     <section className="pt-12 pb-4 px-6 relative z-20 bg-gray-50/50">
       <FloatingTechIcons variant="stats" />
       <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
-            {statisticsData.map((stat, i) => {
-              const val = stat.label === "General Members" ? memberCount : stat.value;
-              return (
-                <CounterItem
-                  key={`stat-${i}`}
-                  value={val}
-                  suffix={stat.suffix}
-                  label={stat.label}
-                />
-              );
-            })}
+          <div className={`grid ${gridColsClass} gap-6 justify-items-center`}>
+            {visibleStats.map((stat, i) => (
+              <CounterItem
+                key={`stat-${i}`}
+                value={stat.value}
+                suffix={stat.suffix}
+                label={stat.label}
+              />
+            ))}
           </div>
         </FadeIn>
       </div>

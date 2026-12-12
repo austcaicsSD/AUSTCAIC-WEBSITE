@@ -5,6 +5,9 @@ import FadeIn from "@/app/components/FadeIn";
 import Hero from "@/app/components/Hero";
 import HeroBackground from "@/app/components/HeroBackground";
 import AnimatedCounters from "@/app/components/AnimatedCounters";
+import HandsOnWeekends, {
+  HandsOnWeekendsBanner,
+} from "@/app/components/HandsOnWeekends";
 import UpcomingEvents from "@/app/components/UpcomingEvents";
 import RecentActivities from "@/app/components/RecentActivities";
 import BeyondTech from "@/app/components/BeyondTech";
@@ -64,6 +67,18 @@ const activityDateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "Asia/Dhaka",
 });
 
+const VISION_POINTS = [
+  "Empower AUST students to become significant contributors in the evolving tech industry.",
+  "Connect AUST to the global tech community through CTFs, Hackathons, and collaborative research initiatives.",
+  "Promote academic research in high-demand, well-funded topics with end-to-end research and publication support.",
+];
+
+const MISSION_POINTS = [
+  "Bridge the gap between classroom knowledge and the practical field through hands-on workshops and simulations.",
+  "Introduce students to mentors, industry leaders, and elite practitioners.",
+  "Serve as AUST's flagship tech incubator for hands-on cybersecurity and intelligent systems engineering.",
+];
+
 // ================= MAIN PAGE SERVER COMPONENT =================
 export default async function Home() {
   const now = new Date();
@@ -96,7 +111,9 @@ export default async function Home() {
     category: EVENT_CATEGORY_LABELS[event.category],
     date: eventDateFormat.format(event.startsAt),
     time: event.endsAt
-      ? `${eventTimeFormat.format(event.startsAt)} - ${eventTimeFormat.format(event.endsAt)}`
+      ? `${eventTimeFormat.format(event.startsAt)} - ${eventTimeFormat.format(
+          event.endsAt
+        )}`
       : eventTimeFormat.format(event.startsAt),
     venue: event.venue ?? "To be announced",
     speaker: event.speaker ?? undefined,
@@ -107,8 +124,8 @@ export default async function Home() {
     status: (event.registrationClosed
       ? "Closed"
       : event.registrationUrl
-        ? "Open"
-        : "Upcoming") as "Open" | "Upcoming" | "Closed",
+      ? "Open"
+      : "Upcoming") as "Open" | "Upcoming" | "Closed",
   }));
 
   const activityItems = pastEvents.map((event) => ({
@@ -138,6 +155,10 @@ export default async function Home() {
 
   return (
     <main className="relative w-full overflow-hidden bg-[#fafafa] text-gray-900 selection:bg-brandPurple/30 font-sans">
+
+      {/* ================= TOP ANNOUNCEMENT BANNER ================= */}
+      <HandsOnWeekendsBanner />
+
       {/* ================= 1. HERO SECTION ================= */}
       <section className="relative min-h-[calc(85svh-4rem)] sm:min-h-[calc(85svh-5rem)] flex items-center justify-center pt-6 pb-14 sm:pt-4 sm:pb-16 overflow-hidden bg-white z-20 rounded-b-[3rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border-b border-gray-100">
         {/* Subtle Hero Background Photo */}
@@ -191,7 +212,7 @@ export default async function Home() {
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth="1"
-              d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
+              d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l-2-1v-2.5"
             ></path>
           </svg>
         </div>
@@ -295,8 +316,12 @@ export default async function Home() {
       )}
 <Hero memberCount={memberCount} />
 <TickerStrip />
+
       {/* ================= 2. ANIMATED STATISTICS ================= */}
-      <AnimatedCounters memberCount={memberCount} />
+      <AnimatedCounters />
+
+      {/* ================= HANDS-ON WEEKENDS HIGHLIGHT ================= */}
+      <HandsOnWeekends />
 
       {/* ================= 3. UPCOMING EVENTS ================= */}
       <UpcomingEvents events={eventItems} />
@@ -319,12 +344,19 @@ export default async function Home() {
                   Journey
                 </span>
               </h2>
+              <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto font-medium">
+                How a bold student-led vision grew into AUST&apos;s flagship
+                tech incubator for cybersecurity and intelligent systems.
+              </p>
             </div>
           </FadeIn>
 
           <div className="relative">
             {/* Glowing Gradient Center Line */}
-            <div className="absolute left-8 md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-brandBlue/20 via-brandPurple/50 to-brandBlue/20 -translate-x-1/2 rounded-full hidden md:block" aria-hidden="true"></div>
+            <div
+              className="absolute left-8 md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-brandBlue/20 via-brandPurple/50 to-brandBlue/20 -translate-x-1/2 rounded-full hidden md:block"
+              aria-hidden="true"
+            ></div>
 
             <div className="space-y-10 md:space-y-14">
               {/* Node 1 */}
@@ -334,28 +366,44 @@ export default async function Home() {
                     <h3 className="text-3xl font-black text-gray-900 mb-2 group-hover:text-brandBlue transition-colors duration-300">
                       The Inception
                     </h3>
-                    <p className="text-gray-500 text-lg">
-                      Foundation of the tech hub.
-                    </p>
+                    <p className="text-gray-500 text-lg">The founding vision.</p>
                   </div>
-                  <div className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-brandBlue group-hover:shadow-[0_0_20px_rgba(29,78,216,0.4)] transition-all duration-500 z-10" aria-hidden="true"></div>
+                  <div
+                    className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-brandBlue group-hover:shadow-[0_0_20px_rgba(29,78,216,0.4)] transition-all duration-500 z-10"
+                    aria-hidden="true"
+                  ></div>
                   <div className="md:w-5/12 pl-16 md:pl-12 w-full">
                     <div className="p-8 bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(29,78,216,0.1)] hover:-translate-y-1 transition-all duration-500">
-                      <span className="inline-block px-4 py-1.5 bg-brandBlue/10 text-brandBlue font-bold rounded-full mb-4 text-sm tracking-widest" aria-hidden="true"></span>
+                      <span className="inline-block px-4 py-1.5 bg-brandBlue/10 text-brandBlue font-bold rounded-full mb-4 text-sm tracking-widest uppercase">
+                        June 2026
+                      </span>
                       <h3 className="text-2xl font-bold text-gray-900 mb-3 md:hidden">
                         The Inception
                       </h3>
                       <p className="text-gray-600 leading-relaxed">
-                        Started with a core group of tech enthusiasts aiming to
-                        create a dedicated hub for cybersecurity awareness and
-                        AI exploration at AUST.
+                        AUSTCAIC was founded in June 2026 by{" "}
+                        <span className="font-semibold text-gray-800">
+                          Md. Abrar Jahin Sachcha
+                        </span>{" "}
+                        (Founding President),{" "}
+                        <span className="font-semibold text-gray-800">
+                          Md. Iftaker Hossain Rafi
+                        </span>{" "}
+                        (Founding Vice President), and{" "}
+                        <span className="font-semibold text-gray-800">
+                          Masiath Ibna Jamil
+                        </span>{" "}
+                        (Founding General Secretary) with a shared determination
+                        to build a dedicated space at AUST for mastering
+                        Cybersecurity, AI, and Machine Learning beyond regular
+                        coursework.
                       </p>
                     </div>
                   </div>
                 </div>
               </FadeIn>
 
-              {/* Node 2 */}
+              {/* Node 2: Official University Approval */}
               <FadeIn direction="right" delay={200}>
                 <div className="relative flex flex-col md:flex-row-reverse items-center justify-between group">
                   <div className="md:w-5/12 text-left hidden md:block pl-12">
@@ -363,47 +411,69 @@ export default async function Home() {
                       Growth &amp; Execution
                     </h3>
                     <p className="text-gray-500 text-lg">
-                      Expanding our horizons.
+                      ASW recognition &amp; founding panel.
                     </p>
                   </div>
-                  <div className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-brandPurple group-hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all duration-500 z-10" aria-hidden="true"></div>
+                  <div
+                    className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-brandPurple group-hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all duration-500 z-10"
+                    aria-hidden="true"
+                  ></div>
                   <div className="md:w-5/12 pl-16 md:pr-12 md:pl-0 w-full text-left md:text-right">
                     <div className="p-8 bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(139,92,246,0.1)] hover:-translate-y-1 transition-all duration-500">
-                      <span className="inline-block px-4 py-1.5 bg-brandPurple/10 text-brandPurple font-bold rounded-full mb-4 text-sm tracking-widest" aria-hidden="true"></span>
+                      <span className="inline-block px-4 py-1.5 bg-brandPurple/10 text-brandPurple font-bold rounded-full mb-4 text-sm tracking-widest uppercase">
+                        22 June 2026
+                      </span>
                       <h3 className="text-2xl font-bold text-gray-900 mb-3 md:hidden">
                         Growth &amp; Execution
                       </h3>
                       <p className="text-gray-600 leading-relaxed">
-                        Expanded our resource base, hosted university-wide tech
-                        seminars, and launched collaborative open-source
-                        projects.
+                        Following detailed consultations with the{" "}
+                        <span className="font-semibold text-gray-800">
+                          Advisor of Students&apos; Welfare (ASW)
+                        </span>{" "}
+                        and fulfillment of university requirements, AUSTCAIC was
+                        officially approved on{" "}
+                        <span className="font-semibold text-gray-800">
+                          22 June 2026
+                        </span>{" "}
+                        alongside its first founding panel, opening structured
+                        avenues for students to collaborate and compete
+                        nationally and globally.
                       </p>
                     </div>
                   </div>
                 </div>
               </FadeIn>
 
-              {/* Node 3 */}
+              {/* Node 3: Flagship Tech Incubator */}
               <FadeIn direction="left" delay={300}>
                 <div className="relative flex flex-col md:flex-row items-center justify-between group">
                   <div className="md:w-5/12 text-right hidden md:block pr-12">
                     <h3 className="text-3xl font-black text-gray-900 mb-2 group-hover:text-blue-500 transition-colors duration-300">
-                      Leading the Future
+                      Flagship Tech Incubator
                     </h3>
-                    <p className="text-gray-500 text-lg">Building a legacy.</p>
+                    <p className="text-gray-500 text-lg">
+                      Cybersecurity &amp; intelligent systems.
+                    </p>
                   </div>
-                  <div className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-blue-500 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all duration-500 z-10" aria-hidden="true"></div>
+                  <div
+                    className="absolute left-8 md:left-1/2 w-6 h-6 rounded-full bg-white border-4 border-gray-200 -translate-x-1/2 group-hover:border-blue-500 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all duration-500 z-10"
+                    aria-hidden="true"
+                  ></div>
                   <div className="md:w-5/12 pl-16 md:pl-12 w-full">
                     <div className="p-8 bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(59,130,246,0.1)] hover:-translate-y-1 transition-all duration-500">
-                      <span className="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 font-bold rounded-full mb-4 text-sm tracking-widest">
-                        2026+
+                      <span className="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 font-bold rounded-full mb-4 text-sm tracking-widest uppercase">
+                        Today &amp; Beyond
                       </span>
                       <h3 className="text-2xl font-bold text-gray-900 mb-3 md:hidden">
-                        Leading the Future
+                        Flagship Tech Incubator
                       </h3>
                       <p className="text-gray-600 leading-relaxed">
-                        Integrating deep learning research and advanced network
-                        security labs, building a legacy of innovators.
+                        Today, AUSTCAIC serves as AUST&apos;s flagship tech
+                        incubator for hands-on cybersecurity and intelligent
+                        systems engineering&mdash;empowering students through
+                        CTFs, Hackathons, industry mentorship, and end-to-end
+                        academic research and publication support.
                       </p>
                     </div>
                   </div>
@@ -425,7 +495,7 @@ export default async function Home() {
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
           <FadeIn delay={100} direction="up">
-            <div className="group bg-white/40 backdrop-blur-3xl p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(29,78,216,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
+            <div className="group bg-white/60 backdrop-blur-3xl p-10 sm:p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(29,78,216,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-brandBlue/10 rounded-bl-[100px] -z-10 group-hover:scale-150 transition-transform duration-700"></div>
               <div className="w-20 h-20 bg-white shadow-md text-brandBlue rounded-2xl flex items-center justify-center mb-8 border border-gray-100 group-hover:rotate-12 transition-transform duration-500">
                 <svg
@@ -449,20 +519,26 @@ export default async function Home() {
                   ></path>
                 </svg>
               </div>
-              <h3 className="text-4xl font-black mb-5 text-gray-900 group-hover:text-brandBlue transition-colors">
+              <h3 className="text-4xl font-black mb-4 text-gray-900 group-hover:text-brandBlue transition-colors">
                 Our Vision
               </h3>
-              <p className="text-gray-600 text-lg leading-relaxed font-medium">
-                To emerge as the premier center of excellence in Cybersecurity
-                and Artificial Intelligence in Bangladesh, fostering a
-                generation of ethical innovators equipped to tackle global
-                technological challenges and secure the digital frontier.
+              <p className="text-gray-600 text-base sm:text-lg leading-relaxed font-medium mb-6">
+                Building globally competitive AUST technologists and researchers
+                who shape the evolving cybersecurity and AI landscape.
               </p>
+              <ul className="space-y-3.5 text-gray-600 text-base leading-relaxed font-medium">
+                {VISION_POINTS.map((point) => (
+                  <li key={point} className="flex items-start gap-3">
+                    <span className="mt-2 h-2 w-2 rounded-full bg-brandBlue shrink-0" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </FadeIn>
 
           <FadeIn delay={300} direction="up">
-            <div className="group bg-white/40 backdrop-blur-3xl p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(139,92,246,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
+            <div className="group bg-white/60 backdrop-blur-3xl p-10 sm:p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(139,92,246,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-brandPurple/10 rounded-bl-[100px] -z-10 group-hover:scale-150 transition-transform duration-700"></div>
               <div className="w-20 h-20 bg-white shadow-md text-brandPurple rounded-2xl flex items-center justify-center mb-8 border border-gray-100 group-hover:-rotate-12 transition-transform duration-500">
                 <svg
@@ -480,15 +556,21 @@ export default async function Home() {
                   ></path>
                 </svg>
               </div>
-              <h3 className="text-4xl font-black mb-5 text-gray-900 group-hover:text-brandPurple transition-colors">
+              <h3 className="text-4xl font-black mb-4 text-gray-900 group-hover:text-brandPurple transition-colors">
                 Our Mission
               </h3>
-              <p className="text-gray-600 text-lg leading-relaxed font-medium">
-                To bridge the gap between theoretical knowledge and practical
-                application by providing hands-on training, conducting
-                cutting-edge research, and cultivating a collaborative community
-                of ethical hackers and AI enthusiasts.
+              <p className="text-gray-600 text-base sm:text-lg leading-relaxed font-medium mb-6">
+                Turning classroom theory into real-world engineering capability
+                through practical training, mentorship, and collaboration.
               </p>
+              <ul className="space-y-3.5 text-gray-600 text-base leading-relaxed font-medium">
+                {MISSION_POINTS.map((point) => (
+                  <li key={point} className="flex items-start gap-3">
+                    <span className="mt-2 h-2 w-2 rounded-full bg-brandPurple shrink-0" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </FadeIn>
         </div>
@@ -677,7 +759,10 @@ export default async function Home() {
         id="join-us"
         className="py-10 px-6 relative overflow-hidden bg-gradient-to-br from-brandBlue to-brandPurple text-white z-20"
       >
-        <div className="absolute inset-0 bg-[url('/patterns/cubes.png')] opacity-10 mix-blend-overlay" aria-hidden="true"></div>
+        <div
+          className="absolute inset-0 bg-[url('/patterns/cubes.png')] opacity-10 mix-blend-overlay"
+          aria-hidden="true"
+        ></div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
           <FadeIn>
