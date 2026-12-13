@@ -17,12 +17,10 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  
 
-  // PREVIEW ONLY: no database. Restore the original layout.tsx to reconnect.
+  // PREVIEW ONLY: no database. Use the original layout.tsx to reconnect.
   const rows = [{ semester: "demo" }];
   const member = null as { fullName: string } | null;
-
 
   const panelSemesters = rows.map((r) => ({
     id: r.semester,

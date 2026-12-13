@@ -51,6 +51,7 @@ const MAIN_LINKS = [
   NAV.gallery,
   NAV.news,
   NAV.contact,
+  NAV.join,
 ];
 
 // Pre-existing pages, kept in a "More" menu so the bar doesn't overflow.
@@ -345,14 +346,6 @@ export default function Navigation({
               <Arrow />
             </Link>
           ))}
-
-          <Link
-            href={NAV.join.href}
-            onClick={closeMenu}
-            className="mt-1 text-center font-bold p-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-sm"
-          >
-            {NAV.join.label}
-          </Link>
 
           {isAdmin && (
             <Link

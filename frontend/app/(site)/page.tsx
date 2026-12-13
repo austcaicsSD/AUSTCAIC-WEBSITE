@@ -80,7 +80,7 @@ const MISSION_POINTS = [
 
 // ================= MAIN PAGE SERVER COMPONENT =================
 export default async function Home() {
-  // PREVIEW ONLY: no database. Restore the original page.tsx to reconnect.
+  // PREVIEW ONLY: no database. Use the original page.tsx to reconnect.
   const memberCount = 0;
   const galleryMoments: { id: string; title: string; momentDate: Date; description: string | null; imageUrl: string | null }[] = [];
   const sponsors: { id: string; name: string; type: keyof typeof SPONSOR_TYPE_LABELS; imageUrl: string; websiteUrl: string | null }[] = [];
