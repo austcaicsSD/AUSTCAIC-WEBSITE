@@ -37,7 +37,7 @@ const exploreLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-200 bg-white text-gray-900">
+    <footer id="contact" className="scroll-mt-24 border-t border-gray-200 bg-white text-gray-900">
       <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr] lg:gap-16">
           {/* Club information */}

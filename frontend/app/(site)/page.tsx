@@ -485,7 +485,7 @@ export default async function Home() {
       </section>
 
       {/* ================= 6. VISION & MISSION ================= */}
-      <section className="py-10 px-6 relative z-10 overflow-hidden border-y border-gray-100 bg-white">
+      <section id="about" className="scroll-mt-24 py-10 px-6 relative z-10 overflow-hidden border-y border-gray-100 bg-white">
         <FloatingTechIcons variant="vision-mission" />
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-brandBlue/20 rounded-full blur-[120px] pointer-events-none mix-blend-multiply animate-pulse"></div>
         <div
@@ -757,7 +757,7 @@ export default async function Home() {
       {/* ================= 13. CALL TO ACTION ================= */}
       <section
         id="join-us"
-        className="py-10 px-6 relative overflow-hidden bg-gradient-to-br from-brandBlue to-brandPurple text-white z-20"
+        className="scroll-mt-24 py-10 px-6 relative overflow-hidden bg-gradient-to-br from-brandBlue to-brandPurple text-white z-20"
       >
         <div
           className="absolute inset-0 bg-[url('/patterns/cubes.png')] opacity-10 mix-blend-overlay"

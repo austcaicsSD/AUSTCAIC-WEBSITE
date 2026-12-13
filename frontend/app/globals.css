@@ -103,3 +103,10 @@
 .animate-marquee {
   animation: caic-marquee 45s linear infinite;
 }
+
+/* Smooth scrolling for navbar links that jump to homepage sections. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -91,7 +91,7 @@ export default function RecentActivities({
   };
 
   return (
-   <section className="pt-8 pb-8 px-6 relative z-20 bg-gray-50/30 border-y border-gray-100">
+   <section id="activities" className="scroll-mt-24 pt-8 pb-8 px-6 relative z-20 bg-gray-50/30 border-y border-gray-100">
       <FloatingTechIcons variant="recent-activities" />
       <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>
