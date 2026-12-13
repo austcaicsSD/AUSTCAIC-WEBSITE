@@ -1,9 +1,7 @@
-import { cookies } from "next/headers";
 import Footer from "@/app/components/Footer";
 import Navigation from "@/app/components/Navigation";
 import ScrollProgress from "@/app/components/ScrollProgress";
 import BackToTop from "@/app/components/BackToTop";
-import { prisma } from "@/lib/prisma";
 import { semesterLabel } from "@/lib/semester";
 import CommandPalette from "@/app/components/CommandPalette";
 
@@ -19,21 +17,12 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const sessionId = (await cookies()).get("austcaic_session")?.value;
+  
 
-  const [rows, member] = await Promise.all([
-    prisma.panelMember.findMany({
-      distinct: ["semester"],
-      select: { semester: true },
-      orderBy: { semester: "desc" },
-    }),
-    sessionId
-      ? prisma.member.findUnique({
-          where: { id: sessionId },
-          select: { id: true, fullName: true },
-        })
-      : Promise.resolve(null),
-  ]);
+  // PREVIEW ONLY: no database. Restore the original layout.tsx to reconnect.
+  const rows = [{ semester: "demo" }];
+  const member = null as { fullName: string } | null;
+
 
   const panelSemesters = rows.map((r) => ({
     id: r.semester,

@@ -21,7 +21,6 @@ import MiniCTF from "@/app/components/MiniCTF";
 import FAQ from "@/app/components/FAQ";
 import { SPONSOR_TYPE_LABELS } from "@/lib/validation/sponsors";
 import { EVENT_CATEGORY_LABELS } from "@/lib/validation/events";
-import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: "AUSTCAIC | AUST Cybersecurity & AI Club — Secure. Innovate. Lead.",
@@ -81,29 +80,12 @@ const MISSION_POINTS = [
 
 // ================= MAIN PAGE SERVER COMPONENT =================
 export default async function Home() {
-  const now = new Date();
-
-  const [memberCount, galleryMoments, sponsors, upcomingEvents, pastEvents] =
-    await Promise.all([
-      prisma.member.count(),
-      prisma.galleryMoment.findMany({
-        orderBy: [{ momentDate: "desc" }, { orderIndex: "asc" }],
-      }),
-      prisma.sponsor.findMany({
-        orderBy: [{ orderIndex: "asc" }, { name: "asc" }],
-      }),
-      // One table, split by date: soonest upcoming first, most recent past first.
-      prisma.event.findMany({
-        where: { startsAt: { gte: now } },
-        orderBy: [{ startsAt: "asc" }, { orderIndex: "asc" }],
-        take: 4,
-      }),
-      prisma.event.findMany({
-        where: { startsAt: { lt: now } },
-        orderBy: [{ startsAt: "desc" }, { orderIndex: "asc" }],
-        take: 6,
-      }),
-    ]);
+  // PREVIEW ONLY: no database. Restore the original page.tsx to reconnect.
+  const memberCount = 0;
+  const galleryMoments: { id: string; title: string; momentDate: Date; description: string | null; imageUrl: string | null }[] = [];
+  const sponsors: { id: string; name: string; type: keyof typeof SPONSOR_TYPE_LABELS; imageUrl: string; websiteUrl: string | null }[] = [];
+  const upcomingEvents: any[] = [];
+  const pastEvents: any[] = [];
 
   const eventItems = upcomingEvents.map((event) => ({
     id: event.id,
