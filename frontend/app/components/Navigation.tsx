@@ -3,6 +3,7 @@ import Link from "next/link";
 import Socialdropdown from "./Socialdropdown";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { scrollToId } from "./HashScroller";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ADMIN_HINT_COOKIE_NAME } from "@/lib/auth/cookie-name";
 
@@ -14,13 +15,145 @@ const readAdminHint = () =>
     .split("; ")
     .some((c) => c.startsWith(`${ADMIN_HINT_COOKIE_NAME}=1`));
 
-// ===== "EXPLORE" DROPDOWN LINKS =====
-const EXPLORE_LINKS: { label: string; href: string }[] = [
-  { label: "Our Activities", href: "/#activities" },
-  { label: "About", href: "/#about" },
-  { label: "Contact Us", href: "/#contact" },
-  { label: "News", href: "/#upcoming-events" },
+// ===== DROPDOWN LINKS =====
+type NavItem = { label: string; href: string };
+const ABOUT_LINKS: NavItem[] = [
+  { label: "Our Journey", href: "/#about" },
+  { label: "Mission", href: "/#mission" },
+  { label: "Vision", href: "/#vision" },
 ];
+const ACTIVITY_LINKS: NavItem[] = [
+  { label: "Projects", href: "/#projects" },
+  { label: "Events", href: "/#upcoming-events" },
+  { label: "Gallery", href: "/#gallery" },
+];
+
+const ITEM_CLASS =
+  "px-3.5 py-2.5 text-sm font-bold rounded-xl transition-colors text-gray-600 hover:text-brandBlue hover:bg-blue-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple/40";
+
+const Chevron = ({ className = "" }: { className?: string }) => (
+  <svg
+    className={className}
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    aria-hidden="true"
+  >
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+  </svg>
+);
+
+// Desktop hover/click dropdown with outside-click + Esc to close.
+function DeskDropdown({
+  label,
+  active,
+  linkClass,
+  children,
+}: {
+  label: string;
+  active: boolean;
+  linkClass: (active: boolean) => string;
+  children: (close: () => void) => React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent | TouchEvent) => {
+      if (ref.current?.contains(e.target as Node)) return;
+      setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("touchstart", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("touchstart", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={`${linkClass(active)} flex items-center gap-1 cursor-pointer`}
+      >
+        {label}
+        <Chevron
+          className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <div
+        role="menu"
+        className={`absolute top-full left-0 pt-2 w-56 z-50 transition-all duration-200 ${
+          open
+            ? "opacity-100 visible translate-y-0"
+            : "opacity-0 invisible -translate-y-1 pointer-events-none"
+        }`}
+      >
+        <div className="bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border border-gray-200/80 rounded-2xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] flex flex-col p-1.5 gap-0.5">
+          {children(() => setOpen(false))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Mobile accordion, closed by default.
+function MobileAccordion({
+  label,
+  active,
+  linkClass,
+  children,
+}: {
+  label: string;
+  active: boolean;
+  linkClass: (active: boolean) => string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={`w-full text-left cursor-pointer ${linkClass(active)}`}
+      >
+        {label}
+        <svg
+          className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${open ? "rotate-90" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      <div
+        className={`flex flex-col gap-1 overflow-hidden transition-all duration-300 ease-in-out ${
+          open ? "max-h-[28rem] mt-1" : "max-h-0"
+        }`}
+      >
+        {children}
+      </div>
+    </>
+  );
+}
 
 export type PanelSemester = { id: string; label: string };
 export type NavMember = { fullName: string };
@@ -40,15 +173,8 @@ export default function Navigation({
   currentMember: NavMember | null;
 }) {
   const [open, setOpen] = useState(false);
-  // ===== MOBILE "EXECUTIVE COMMITTEE" ACCORDION (closed by default) =====
-  const [panelOpen, setPanelOpen] = useState(false);
-  const [desktopPanelOpen, setDesktopPanelOpen] = useState(false);
-  const [exploreOpen, setExploreOpen] = useState(false);
-  const [mobileExploreOpen, setMobileExploreOpen] = useState(false);
-  const exploreRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
-  const desktopDropdownRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
 
   // Server snapshot is false, so the markup matches until hydration.
@@ -100,54 +226,22 @@ export default function Navigation({
     };
   }, [open]);
 
-  // ===== CLOSE DESKTOP PANEL DROPDOWN ON OUTSIDE CLICK / ESC =====
-  useEffect(() => {
-    if (!desktopPanelOpen) return;
+  const closeMenu = () => setOpen(false);
 
-    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
-      if (desktopDropdownRef.current?.contains(e.target as Node)) return;
-      setDesktopPanelOpen(false);
-    };
-
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDesktopPanelOpen(false);
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("touchstart", handlePointerDown);
-    document.addEventListener("keydown", handleKey);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("touchstart", handlePointerDown);
-      document.removeEventListener("keydown", handleKey);
-    };
-  }, [desktopPanelOpen]);
-
-  // ===== CLOSE EXPLORE DROPDOWN ON OUTSIDE CLICK / ESC =====
-  useEffect(() => {
-    if (!exploreOpen) return;
-    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
-      if (exploreRef.current?.contains(e.target as Node)) return;
-      setExploreOpen(false);
-    };
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setExploreOpen(false);
-    };
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("touchstart", handlePointerDown);
-    document.addEventListener("keydown", handleKey);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("touchstart", handlePointerDown);
-      document.removeEventListener("keydown", handleKey);
-    };
-  }, [exploreOpen]);
-
-  // reset the accordions whenever the mobile menu closes
-  const closeMenu = () => {
-    setOpen(false);
-    setPanelOpen(false);
-    setMobileExploreOpen(false);
+  // On the home page, scroll in place (works repeatedly, no re-navigation).
+  // From other pages, let <Link> navigate; HashScroller scrolls on arrival.
+  const onHashClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    after: () => void,
+  ) => {
+    after();
+    const id = href.split("#")[1];
+    if (pathname === "/" && id && document.getElementById(id)) {
+      e.preventDefault();
+      window.history.pushState(null, "", href);
+      scrollToId(id);
+    }
   };
 
   const showLogin = !currentMember && !isAdmin;
@@ -192,71 +286,68 @@ export default function Navigation({
                 Home
               </Link>
 
-              {/* EXECUTIVE COMMITTEE DROPDOWN */}
-              <div
-                ref={desktopDropdownRef}
-                className="relative"
-                onMouseEnter={() => setDesktopPanelOpen(true)}
-                onMouseLeave={() => setDesktopPanelOpen(false)}
+              <DeskDropdown
+                label="About Us"
+                active={isActive("/panel")}
+                linkClass={deskLink}
               >
-                <button
-                  type="button"
-                  aria-haspopup="menu"
-                  aria-expanded={desktopPanelOpen}
-                  onClick={() => setDesktopPanelOpen((v) => !v)}
-                  className={`${deskLink(
-                    isActive("/panel"),
-                  )} flex items-center gap-1 cursor-pointer`}
-                >
-                  Executive Committee
-                  <svg
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      desktopPanelOpen ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </button>
-                <div
-                  role="menu"
-                  className={`absolute top-full left-0 pt-2 w-52 z-50 transition-all duration-200 ${
-                    desktopPanelOpen
-                      ? "opacity-100 visible translate-y-0"
-                      : "opacity-0 invisible -translate-y-1 pointer-events-none"
-                  }`}
-                >
-                  <div className="bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border border-gray-200/80 rounded-2xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] flex flex-col p-1.5 gap-0.5">
-                    {panelSemesters.map((semester) => {
-                      const semesterHref = `/panel/${semester.id}`;
-                      const semesterActive = pathname === semesterHref;
-                      return (
-                        <Link
-                          key={semester.id}
-                          href={semesterHref}
-                          role="menuitem"
-                          onClick={() => setDesktopPanelOpen(false)}
-                          className={`px-3.5 py-2.5 text-sm font-bold rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple/40 ${
-                            semesterActive
-                              ? "bg-blue-50 text-brandBlue"
-                              : "text-gray-600 hover:text-brandBlue hover:bg-blue-50/70"
-                          }`}
-                        >
-                          {semester.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+                {(close) => (
+                  <>
+                    {ABOUT_LINKS.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={(e) => onHashClick(e, item.href, close)}
+                        className={ITEM_CLASS}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                    <div className="mt-1 border-t border-gray-100 pt-1.5">
+                      <p className="px-3.5 pb-1 text-[10px] font-black uppercase tracking-widest text-gray-400">
+                        Executive Committee
+                      </p>
+                      {panelSemesters.map((semester) => {
+                        const href = `/panel/${semester.id}`;
+                        return (
+                          <Link
+                            key={semester.id}
+                            href={href}
+                            role="menuitem"
+                            onClick={close}
+                            className={`block ${ITEM_CLASS} ${
+                              pathname === href ? "bg-blue-50 text-brandBlue" : ""
+                            }`}
+                          >
+                            {semester.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+              </DeskDropdown>
+
+              <DeskDropdown
+                label="Our Activities"
+                active={false}
+                linkClass={deskLink}
+              >
+                {(close) =>
+                  ACTIVITY_LINKS.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      role="menuitem"
+                      onClick={(e) => onHashClick(e, item.href, close)}
+                      className={ITEM_CLASS}
+                    >
+                      {item.label}
+                    </Link>
+                  ))
+                }
+              </DeskDropdown>
 
               <Link
                 href="/culture/syllabus"
@@ -273,65 +364,6 @@ export default function Navigation({
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
                 Resources
               </Link>
-              <Link href="/#gallery" className={deskLink(false)}>
-                Gallery
-              </Link>
-
-              {/* EXPLORE DROPDOWN */}
-              <div
-                ref={exploreRef}
-                className="relative"
-                onMouseEnter={() => setExploreOpen(true)}
-                onMouseLeave={() => setExploreOpen(false)}
-              >
-                <button
-                  type="button"
-                  aria-haspopup="menu"
-                  aria-expanded={exploreOpen}
-                  onClick={() => setExploreOpen((v) => !v)}
-                  className={`${deskLink(false)} flex items-center gap-1 cursor-pointer`}
-                >
-                  Explore
-                  <svg
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      exploreOpen ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </button>
-                <div
-                  role="menu"
-                  className={`absolute top-full right-0 pt-2 w-52 z-50 transition-all duration-200 ${
-                    exploreOpen
-                      ? "opacity-100 visible translate-y-0"
-                      : "opacity-0 invisible -translate-y-1 pointer-events-none"
-                  }`}
-                >
-                  <div className="bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border border-gray-200/80 rounded-2xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] flex flex-col p-1.5 gap-0.5">
-                    {EXPLORE_LINKS.map((item) => (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        role="menuitem"
-                        onClick={() => setExploreOpen(false)}
-                        className="px-3.5 py-2.5 text-sm font-bold rounded-xl transition-colors text-gray-600 hover:text-brandBlue hover:bg-blue-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple/40"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* RIGHT ACTIONS: AUTH STATE + COMMUNITY DROPDOWN */}
@@ -419,8 +451,8 @@ export default function Navigation({
       <div
         id="mobile-nav"
         ref={menuRef}
-        className={`md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border-b border-gray-200/70 overflow-hidden transition-all duration-500 ease-in-out shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] z-40 ${
-          open ? "max-h-[900px]" : "max-h-0"
+        className={`md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border-b border-gray-200/70 overflow-y-auto transition-all duration-500 ease-in-out shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] z-40 ${
+          open ? "max-h-[85vh]" : "max-h-0"
         }`}
       >
         <div className="flex flex-col px-5 py-6 gap-2">
@@ -489,50 +521,28 @@ export default function Navigation({
             </svg>
           </Link>
 
-          {/* EXECUTIVE COMMITTEE — COLLAPSIBLE, CLOSED BY DEFAULT */}
-          <button
-            type="button"
-            aria-expanded={panelOpen}
-            aria-controls="mobile-panel-semesters"
-            onClick={() => setPanelOpen((v) => !v)}
-            className={`w-full text-left cursor-pointer ${mobileLink(
-              isActive("/panel"),
-            )}`}
+          <MobileAccordion
+            label="About Us"
+            active={isActive("/panel")}
+            linkClass={mobileLink}
           >
-            Executive Committee
-            <svg
-              className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${
-                panelOpen ? "rotate-90" : ""
-              }`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
-          <div
-            id="mobile-panel-semesters"
-            className={`flex flex-col gap-1 overflow-hidden transition-all duration-300 ease-in-out ${
-              panelOpen ? "max-h-96 mt-1" : "max-h-0"
-            }`}
-          >
+            {ABOUT_LINKS.map((item) => (
+              <Link key={item.label} href={item.href} onClick={(e) => onHashClick(e, item.href, closeMenu)} className="font-bold pl-6 pr-3 py-2 rounded-xl transition-all text-gray-600 hover:text-blue-600 hover:bg-blue-50">
+                {item.label}
+              </Link>
+            ))}
+            <p className="pl-6 pt-2 text-[10px] font-black uppercase tracking-widest text-gray-400">
+              Executive Committee
+            </p>
             {panelSemesters.map((semester) => {
-              const semesterHref = `/panel/${semester.id}`;
-              const semesterActive = pathname === semesterHref;
+              const href = `/panel/${semester.id}`;
               return (
                 <Link
                   key={semester.id}
-                  href={semesterHref}
+                  href={href}
                   onClick={closeMenu}
-                  className={`font-bold pl-6 pr-3 py-2 rounded-xl transition-all ${
-                    semesterActive
+                  className={`font-bold pl-10 pr-3 py-2 rounded-xl transition-all ${
+                    pathname === href
                       ? "text-brandBlue bg-blue-50"
                       : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
                   }`}
@@ -541,7 +551,15 @@ export default function Navigation({
                 </Link>
               );
             })}
-          </div>
+          </MobileAccordion>
+
+          <MobileAccordion label="Our Activities" active={false} linkClass={mobileLink}>
+            {ACTIVITY_LINKS.map((item) => (
+              <Link key={item.label} href={item.href} onClick={(e) => onHashClick(e, item.href, closeMenu)} className="font-bold pl-6 pr-3 py-2 rounded-xl transition-all text-gray-600 hover:text-blue-600 hover:bg-blue-50">
+                {item.label}
+              </Link>
+            ))}
+          </MobileAccordion>
 
           <Link
             href="/culture/syllabus"
@@ -588,72 +606,6 @@ export default function Navigation({
               />
             </svg>
           </Link>
-
-          <Link
-            href="/#gallery"
-            onClick={closeMenu}
-            className={mobileLink(false)}
-          >
-            Gallery
-            <svg
-              className="w-4 h-4 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </Link>
-
-          {/* EXPLORE — COLLAPSIBLE, CLOSED BY DEFAULT */}
-          <button
-            type="button"
-            aria-expanded={mobileExploreOpen}
-            aria-controls="mobile-explore-links"
-            onClick={() => setMobileExploreOpen((v) => !v)}
-            className={`w-full text-left cursor-pointer ${mobileLink(false)}`}
-          >
-            Explore
-            <svg
-              className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${
-                mobileExploreOpen ? "rotate-90" : ""
-              }`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
-          <div
-            id="mobile-explore-links"
-            className={`flex flex-col gap-1 overflow-hidden transition-all duration-300 ease-in-out ${
-              mobileExploreOpen ? "max-h-96 mt-1" : "max-h-0"
-            }`}
-          >
-            {EXPLORE_LINKS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={closeMenu}
-                className="font-bold pl-6 pr-3 py-2 rounded-xl transition-all text-gray-600 hover:text-blue-600 hover:bg-blue-50"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
 
           {isAdmin && (
             <Link
