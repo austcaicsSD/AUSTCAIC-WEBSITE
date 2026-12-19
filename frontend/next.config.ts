@@ -39,6 +39,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   experimental: {
+    // Every page is dynamic, so by default each click waits on the database
+    // again. Reuse a page the visitor already opened for 30 seconds; server
+    // actions that revalidate or set cookies clear this cache immediately.
+    staleTimes: { dynamic: 30 },
     serverActions: {
       // Panel photos are capped at 5 MB; the default action limit is 1 MB and
       // would reject them before our own validation could report why.
