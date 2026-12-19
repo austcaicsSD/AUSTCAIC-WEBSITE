@@ -226,7 +226,11 @@ export default function Navigation({
     };
   }, [open]);
 
-  const closeMenu = () => setOpen(false);
+  const [mobileEcOpen, setMobileEcOpen] = useState(false);
+  const closeMenu = () => {
+    setOpen(false);
+    setMobileEcOpen(false);
+  };
 
   // On the home page, scroll in place (works repeatedly, no re-navigation).
   // From other pages, let <Link> navigate; HashScroller scrolls on arrival.
@@ -304,26 +308,49 @@ export default function Navigation({
                         {item.label}
                       </Link>
                     ))}
-                    <div className="mt-1 border-t border-gray-100 pt-1.5">
-                      <p className="px-3.5 pb-1 text-[10px] font-black uppercase tracking-widest text-gray-400">
+                    {/* EXECUTIVE COMMITTEE — flyout of semesters on hover */}
+                    <div className="relative group/ec">
+                      <Link
+                        href="/panel"
+                        role="menuitem"
+                        aria-haspopup="menu"
+                        onClick={close}
+                        className={`${ITEM_CLASS} flex items-center justify-between gap-2`}
+                      >
                         Executive Committee
-                      </p>
-                      {panelSemesters.map((semester) => {
-                        const href = `/panel/${semester.id}`;
-                        return (
-                          <Link
-                            key={semester.id}
-                            href={href}
-                            role="menuitem"
-                            onClick={close}
-                            className={`block ${ITEM_CLASS} ${
-                              pathname === href ? "bg-blue-50 text-brandBlue" : ""
-                            }`}
-                          >
-                            {semester.label}
-                          </Link>
-                        );
-                      })}
+                        <svg
+                          className="w-4 h-4 text-gray-400"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </Link>
+                      <div
+                        role="menu"
+                        className="absolute left-full top-0 pl-2 w-44 z-50 opacity-0 invisible -translate-x-1 pointer-events-none transition-all duration-200 group-hover/ec:opacity-100 group-hover/ec:visible group-hover/ec:translate-x-0 group-hover/ec:pointer-events-auto group-focus-within/ec:opacity-100 group-focus-within/ec:visible group-focus-within/ec:translate-x-0 group-focus-within/ec:pointer-events-auto"
+                      >
+                        <div className="bg-white/95 backdrop-blur-2xl border border-gray-200/80 rounded-2xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] flex flex-col p-1.5 gap-0.5">
+                          {panelSemesters.map((semester) => {
+                            const href = `/panel/${encodeURIComponent(semester.id)}`;
+                            return (
+                              <Link
+                                key={semester.id}
+                                href={href}
+                                role="menuitem"
+                                onClick={close}
+                                className={`${ITEM_CLASS} ${
+                                  pathname === href ? "bg-blue-50 text-brandBlue" : ""
+                                }`}
+                              >
+                                {semester.label}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
                     </div>
                   </>
                 )}
@@ -531,26 +558,46 @@ export default function Navigation({
                 {item.label}
               </Link>
             ))}
-            <p className="pl-6 pt-2 text-[10px] font-black uppercase tracking-widest text-gray-400">
+            <button
+              type="button"
+              aria-expanded={mobileEcOpen}
+              onClick={() => setMobileEcOpen((v) => !v)}
+              className="flex w-full items-center justify-between font-bold pl-6 pr-3 py-2 rounded-xl text-left text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-all cursor-pointer"
+            >
               Executive Committee
-            </p>
-            {panelSemesters.map((semester) => {
-              const href = `/panel/${semester.id}`;
-              return (
-                <Link
-                  key={semester.id}
-                  href={href}
-                  onClick={closeMenu}
-                  className={`font-bold pl-10 pr-3 py-2 rounded-xl transition-all ${
-                    pathname === href
-                      ? "text-brandBlue bg-blue-50"
-                      : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
-                  }`}
-                >
-                  {semester.label}
-                </Link>
-              );
-            })}
+              <svg
+                className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${mobileEcOpen ? "rotate-90" : ""}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div
+              className={`flex flex-col gap-1 overflow-hidden transition-all duration-300 ${
+                mobileEcOpen ? "max-h-72" : "max-h-0"
+              }`}
+            >
+              {panelSemesters.map((semester) => {
+                const href = `/panel/${encodeURIComponent(semester.id)}`;
+                return (
+                  <Link
+                    key={semester.id}
+                    href={href}
+                    onClick={closeMenu}
+                    className={`font-bold pl-10 pr-3 py-2 rounded-xl transition-all ${
+                      pathname === href
+                        ? "text-brandBlue bg-blue-50"
+                        : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+                    }`}
+                  >
+                    {semester.label}
+                  </Link>
+                );
+              })}
+            </div>
           </MobileAccordion>
 
           <MobileAccordion label="Our Activities" active={false} linkClass={mobileLink}>
