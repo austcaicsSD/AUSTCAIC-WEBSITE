@@ -16,12 +16,9 @@ const readAdminHint = () =>
 
 // ===== "EXPLORE" DROPDOWN LINKS =====
 const EXPLORE_LINKS: { label: string; href: string }[] = [
-  { label: "Panel", href: "/panel" },
   { label: "Our Activities", href: "/#activities" },
   { label: "About", href: "/#about" },
   { label: "Contact Us", href: "/#contact" },
-  { label: "Join Us", href: "/#join-us" },
-  { label: "Gallery", href: "/#gallery" },
   { label: "News", href: "/#upcoming-events" },
 ];
 
@@ -276,6 +273,10 @@ export default function Navigation({
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
                 Resources
               </Link>
+              <Link href="/#gallery" className={deskLink(false)}>
+                Gallery
+              </Link>
+
               {/* EXPLORE DROPDOWN */}
               <div
                 ref={exploreRef}
@@ -572,6 +573,28 @@ export default function Navigation({
               <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
               Resources
             </span>
+            <svg
+              className="w-4 h-4 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </Link>
+
+          <Link
+            href="/#gallery"
+            onClick={closeMenu}
+            className={mobileLink(false)}
+          >
+            Gallery
             <svg
               className="w-4 h-4 text-gray-400"
               fill="none"
