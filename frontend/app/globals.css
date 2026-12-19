@@ -103,3 +103,11 @@
 .animate-marquee {
   animation: caic-marquee 45s linear infinite;
 }
+
+/* Horizontally scrollable strips (segment filter, gallery thumbnails). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

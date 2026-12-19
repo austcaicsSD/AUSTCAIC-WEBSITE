@@ -11,7 +11,7 @@ const ITEMS = [
   { label: "Try the mini CTF", href: "/#mini-ctf", note: "30-second challenge" },
   { label: "Culture & syllabus", href: "/culture/syllabus", note: "Hands-On Weekends" },
   { label: "Executive committee", href: "/panel", note: "Meet the panel" },
-  { label: "Free resources", href: "/lab-free", note: "Roadmaps and guides" },
+  { label: "Free resources", href: "/resources", note: "Roadmaps and guides" },
   { label: "Join as a member", href: "/register", note: "Registration" },
   { label: "Login", href: "/login", note: "Member or admin" },
 ];

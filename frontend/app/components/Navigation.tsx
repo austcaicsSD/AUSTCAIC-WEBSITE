@@ -233,9 +233,9 @@ export default function Navigation({
                 Culture
               </Link>
               <Link
-                href="/lab-free"
+                href="/resources"
                 className={`${deskLink(
-                  isActive("/lab-free"),
+                  isActive("/resources"),
                 )} flex items-center gap-1.5`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
@@ -474,9 +474,9 @@ export default function Navigation({
             </svg>
           </Link>
           <Link
-            href="/lab-free"
+            href="/resources"
             onClick={closeMenu}
-            className={mobileLink(isActive("/lab-free"))}
+            className={mobileLink(isActive("/resources"))}
           >
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
