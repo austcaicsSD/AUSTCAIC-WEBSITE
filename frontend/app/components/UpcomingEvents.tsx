@@ -9,7 +9,7 @@ export default function UpcomingEvents({ events }: { events: EventData[] }) {
   if (events.length === 0) return null;
 
   return (
-    <section id="upcoming-events" className="py-28 px-6 relative z-20 bg-white">
+    <section id="upcoming-events" className="scroll-mt-24 py-28 px-6 relative z-20 bg-white">
       <FloatingTechIcons variant="upcoming-events" />
       <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>

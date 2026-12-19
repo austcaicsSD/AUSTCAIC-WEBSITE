@@ -330,7 +330,7 @@ export default async function Home() {
       <RecentActivities activities={activityItems} />
 
       {/* ================= 5. OUR JOURNEY (Timeline) ================= */}
-      <section className="pt-2 pb-8 px-6 relative z-10">
+      <section id="about" className="pt-2 pb-8 px-6 relative z-10 scroll-mt-24">
         <FloatingTechIcons variant="journey" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brandBlue/10 rounded-full blur-[100px] -z-10 mix-blend-multiply"></div>
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brandPurple/10 rounded-full blur-[100px] -z-10 mix-blend-multiply"></div>
@@ -757,7 +757,7 @@ export default async function Home() {
       {/* ================= 13. CALL TO ACTION ================= */}
       <section
         id="join-us"
-        className="py-10 px-6 relative overflow-hidden bg-gradient-to-br from-brandBlue to-brandPurple text-white z-20"
+        className="scroll-mt-24 py-10 px-6 relative overflow-hidden bg-gradient-to-br from-brandBlue to-brandPurple text-white z-20"
       >
         <div
           className="absolute inset-0 bg-[url('/patterns/cubes.png')] opacity-10 mix-blend-overlay"

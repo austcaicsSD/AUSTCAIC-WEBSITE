@@ -129,7 +129,7 @@ export default function GalleryMoments({ items }: { items: GalleryItemData[] }) 
   const current = galleryList[currentIndex];
 
   return (
-    <section className="pt-8 pb-8 px-6 relative z-20 bg-gray-50/50 border-b border-gray-100 overflow-hidden">
+    <section id="gallery" className="scroll-mt-24 pt-8 pb-8 px-6 relative z-20 bg-gray-50/50 border-b border-gray-100 overflow-hidden">
       <FloatingTechIcons variant="gallery" />
       <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>

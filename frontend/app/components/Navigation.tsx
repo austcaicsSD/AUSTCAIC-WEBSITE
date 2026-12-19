@@ -14,6 +14,17 @@ const readAdminHint = () =>
     .split("; ")
     .some((c) => c.startsWith(`${ADMIN_HINT_COOKIE_NAME}=1`));
 
+// ===== "EXPLORE" DROPDOWN LINKS =====
+const EXPLORE_LINKS: { label: string; href: string }[] = [
+  { label: "Panel", href: "/panel" },
+  { label: "Our Activities", href: "/#activities" },
+  { label: "About", href: "/#about" },
+  { label: "Contact Us", href: "/#contact" },
+  { label: "Join Us", href: "/#join-us" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "News", href: "/#upcoming-events" },
+];
+
 export type PanelSemester = { id: string; label: string };
 export type NavMember = { fullName: string };
 
@@ -35,6 +46,9 @@ export default function Navigation({
   // ===== MOBILE "EXECUTIVE COMMITTEE" ACCORDION (closed by default) =====
   const [panelOpen, setPanelOpen] = useState(false);
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
+  const [mobileExploreOpen, setMobileExploreOpen] = useState(false);
+  const exploreRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const desktopDropdownRef = useRef<HTMLDivElement | null>(null);
@@ -112,10 +126,31 @@ export default function Navigation({
     };
   }, [desktopPanelOpen]);
 
-  // reset the accordion whenever the mobile menu closes
+  // ===== CLOSE EXPLORE DROPDOWN ON OUTSIDE CLICK / ESC =====
+  useEffect(() => {
+    if (!exploreOpen) return;
+    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
+      if (exploreRef.current?.contains(e.target as Node)) return;
+      setExploreOpen(false);
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExploreOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [exploreOpen]);
+
+  // reset the accordions whenever the mobile menu closes
   const closeMenu = () => {
     setOpen(false);
     setPanelOpen(false);
+    setMobileExploreOpen(false);
   };
 
   const showLogin = !currentMember && !isAdmin;
@@ -241,6 +276,61 @@ export default function Navigation({
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
                 Resources
               </Link>
+              {/* EXPLORE DROPDOWN */}
+              <div
+                ref={exploreRef}
+                className="relative"
+                onMouseEnter={() => setExploreOpen(true)}
+                onMouseLeave={() => setExploreOpen(false)}
+              >
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={exploreOpen}
+                  onClick={() => setExploreOpen((v) => !v)}
+                  className={`${deskLink(false)} flex items-center gap-1 cursor-pointer`}
+                >
+                  Explore
+                  <svg
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      exploreOpen ? "rotate-180" : ""
+                    }`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+                <div
+                  role="menu"
+                  className={`absolute top-full right-0 pt-2 w-52 z-50 transition-all duration-200 ${
+                    exploreOpen
+                      ? "opacity-100 visible translate-y-0"
+                      : "opacity-0 invisible -translate-y-1 pointer-events-none"
+                  }`}
+                >
+                  <div className="bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border border-gray-200/80 rounded-2xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] flex flex-col p-1.5 gap-0.5">
+                    {EXPLORE_LINKS.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={() => setExploreOpen(false)}
+                        className="px-3.5 py-2.5 text-sm font-bold rounded-xl transition-colors text-gray-600 hover:text-brandBlue hover:bg-blue-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple/40"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* RIGHT ACTIONS: AUTH STATE + COMMUNITY DROPDOWN */}
@@ -329,7 +419,7 @@ export default function Navigation({
         id="mobile-nav"
         ref={menuRef}
         className={`md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border-b border-gray-200/70 overflow-hidden transition-all duration-500 ease-in-out shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] z-40 ${
-          open ? "max-h-[700px]" : "max-h-0"
+          open ? "max-h-[900px]" : "max-h-0"
         }`}
       >
         <div className="flex flex-col px-5 py-6 gap-2">
@@ -497,6 +587,50 @@ export default function Navigation({
               />
             </svg>
           </Link>
+
+          {/* EXPLORE — COLLAPSIBLE, CLOSED BY DEFAULT */}
+          <button
+            type="button"
+            aria-expanded={mobileExploreOpen}
+            aria-controls="mobile-explore-links"
+            onClick={() => setMobileExploreOpen((v) => !v)}
+            className={`w-full text-left cursor-pointer ${mobileLink(false)}`}
+          >
+            Explore
+            <svg
+              className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${
+                mobileExploreOpen ? "rotate-90" : ""
+              }`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+          <div
+            id="mobile-explore-links"
+            className={`flex flex-col gap-1 overflow-hidden transition-all duration-300 ease-in-out ${
+              mobileExploreOpen ? "max-h-96 mt-1" : "max-h-0"
+            }`}
+          >
+            {EXPLORE_LINKS.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={closeMenu}
+                className="font-bold pl-6 pr-3 py-2 rounded-xl transition-all text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
 
           {isAdmin && (
             <Link
