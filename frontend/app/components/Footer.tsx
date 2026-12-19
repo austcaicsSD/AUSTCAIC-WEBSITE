@@ -23,7 +23,7 @@ const exploreLinks = [
 },
   {
     label: "Resources",
-    href: "/lab-free",
+    href: "/resources",
   },
   {
     label: "Login",

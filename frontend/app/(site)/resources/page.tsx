@@ -6,7 +6,7 @@ import VideoLibrary, { type LibraryVideo } from "@/app/components/VideoLibrary";
 export const metadata: Metadata = {
   title: "Free Resources | AUST Cybersecurity & AI Club",
   alternates: {
-    canonical: "https://www.austcaic.com/lab-free",
+    canonical: "https://www.austcaic.com/resources",
   },
   description:
     "Free cybersecurity and AI learning resources from AUSTCAIC — the AUST Cybersecurity & AI Club. Curated YouTube videos on Cyber Security & CTF, AI & ML and Academic Research, plus roadmaps and guides for AUST students and the tech community in Dhaka.",

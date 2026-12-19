@@ -54,6 +54,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // The Resources page used to live at /lab-free; keep old links,
+      // bookmarks and search results working.
+      { source: "/lab-free", destination: "/resources", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

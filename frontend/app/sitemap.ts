@@ -50,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${SITE_URL}/lab-free`,
+      url: `${SITE_URL}/resources`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.7,

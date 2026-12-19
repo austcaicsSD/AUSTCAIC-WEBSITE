@@ -23,11 +23,11 @@ import {
 } from "@/lib/validation/videos";
 import type { VideoSegment } from "@prisma/client";
 
-// /lab-free renders dynamically under the (site) layout; revalidating it as
+// /resources renders dynamically under the (site) layout; revalidating it as
 // well costs nothing and keeps it correct if that ever changes.
 function revalidateVideos() {
   revalidatePath("/admin/videos");
-  revalidatePath("/lab-free");
+  revalidatePath("/resources");
 }
 
 function selectedPhoto(formData: FormData): File | null {

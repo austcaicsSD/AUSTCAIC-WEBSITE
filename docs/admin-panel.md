@@ -201,7 +201,7 @@ an unreferenced file rather than a member whose photo has vanished.
 ## 5b. Resource videos
 
 `/admin/videos` manages the YouTube videos on the public Resources page
-(`/lab-free`), in three segments: Cyber Security & CTF, AI & ML, Academic
+(`/resources`), in three segments: Cyber Security & CTF, AI & ML, Academic
 Research.
 
 Admins paste a link and pick a segment. The title and channel come from

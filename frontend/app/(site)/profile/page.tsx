@@ -144,7 +144,7 @@ export default async function DashboardPage() {
       ),
     },
     {
-      href: "/lab-free",
+      href: "/resources",
       title: "Resources",
       subtitle: "Roadmaps, guides & learning materials",
       accent: "text-brandPurple bg-purple-50 border-purple-100",

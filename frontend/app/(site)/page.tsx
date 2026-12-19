@@ -267,7 +267,7 @@ export default async function Home() {
                 </span>
               </Link>
               <Link
-                href="/lab-free"
+                href="/resources"
                 className="group flex items-center justify-center gap-2 px-8 py-4 bg-white/80 backdrop-blur-md text-gray-900 border-2 border-gray-200 rounded-xl font-bold text-lg hover:border-brandPurple hover:text-brandPurple hover:-translate-y-1 transition-all duration-300 shadow-sm w-full sm:w-auto"
               >
                 Explore Resources
