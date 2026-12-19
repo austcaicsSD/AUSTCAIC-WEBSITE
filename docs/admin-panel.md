@@ -198,6 +198,28 @@ an unreferenced file rather than a member whose photo has vanished.
 
 ---
 
+## 5b. Resource videos
+
+`/admin/videos` manages the YouTube videos on the public Resources page
+(`/lab-free`), in three segments: Cyber Security & CTF, AI & ML, Academic
+Research.
+
+Admins paste a link and pick a segment. The title and channel come from
+YouTube's public oEmbed endpoint (`lib/youtube-oembed.ts`, no API key) when the
+link is saved, and are stored, so the public page never calls YouTube to render.
+The thumbnail URL is always built from the parsed video id
+(`i.ytimg.com/vi/<id>/hqdefault.jpg`), never taken from the response; that host
+is allowed in the CSP `img-src`. If YouTube refuses to describe a video
+(embedding disabled), a typed title lets it be saved anyway. The same video can
+appear in several segments, but only once per segment (unique index).
+
+An optional custom thumbnail can be uploaded per video. It goes through the
+same pipeline as other photos (section 5) into the public `video-thumbnails`
+bucket (WebP only, 6 MB cap), and is shown instead of YouTube's when set.
+Removing it falls back to YouTube's thumbnail.
+
+---
+
 ## 6. Environment variables
 
 | Name | Purpose | Notes |
@@ -248,4 +270,6 @@ does not.
 - **Row Level Security is disabled on every table.** The connection string is
   the only thing protecting the data.
 - **No verified backup.** A logical backup script exists in `scripts/`; a
-  restore has never been tested.
+  restore has never been tested. It now reads the table list from the Prisma
+  schema, so new models are included automatically. Run it with
+  `node --env-file=.env scripts/backup-db.mjs` before every migration.

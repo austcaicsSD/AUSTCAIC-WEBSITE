@@ -115,6 +115,35 @@ model Event {
   @@map("events")
 }
 
+enum VideoSegment {
+  CYBERSECURITY_CTF
+  AI_ML
+  ACADEMIC_RESEARCH
+}
+
+/// YouTube videos on the public Resources page. Title, channel and thumbnail
+/// are fetched from YouTube's oEmbed endpoint when the link is saved, so the
+/// public page never calls YouTube to render.
+model ResourceVideo {
+  id           String       @id @default(uuid())
+  youtubeId    String
+  url          String
+  title        String
+  channelName  String?
+  thumbnailUrl String
+  /// Optional uploaded thumbnail; shown instead of YouTube's when set.
+  imageUrl     String?
+  imagePath    String?
+  segment      VideoSegment
+  orderIndex   Int          @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @default(now()) @updatedAt
+
+  @@unique([segment, youtubeId])
+  @@index([segment, orderIndex])
+  @@map("resource_videos")
+}
+
 /// Rows are created by hand in Supabase. passwordHash comes from
 /// `node scripts/hash-password.mjs` - never store a plaintext password here.
 model Admin {

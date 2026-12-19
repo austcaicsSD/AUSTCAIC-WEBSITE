@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin/events", label: "Events" },
   { href: "/admin/gallery", label: "Gallery & Moments" },
   { href: "/admin/sponsors", label: "Sponsors & Partners" },
+  { href: "/admin/videos", label: "Resource Videos" },
 ] as const;
 
 export function AdminNav({ onNavigate }: { onNavigate?: () => void }) {

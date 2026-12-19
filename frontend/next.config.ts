@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const SUPABASE_ORIGIN = "https://tqwdwdfxckgkkggwvzha.supabase.co";
+// Resource video thumbnails. Only ever built from a parsed video id.
+const YOUTUBE_IMAGE_ORIGIN = "https://i.ytimg.com";
 const isDev = process.env.NODE_ENV === "development";
 
 // Next injects inline bootstrap scripts and Tailwind emits inline styles, so
@@ -9,7 +11,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${SUPABASE_ORIGIN}`,
+  `img-src 'self' data: blob: ${SUPABASE_ORIGIN} ${YOUTUBE_IMAGE_ORIGIN}`,
   "font-src 'self' data:",
   `connect-src 'self' ${SUPABASE_ORIGIN}${isDev ? " ws: http://localhost:*" : ""}`,
   "media-src 'self'",
