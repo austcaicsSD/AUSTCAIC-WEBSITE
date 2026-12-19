@@ -22,6 +22,10 @@ const exploreLinks = [
   href: "/culture/syllabus",
 },
   {
+    label: "Gallery",
+    href: "/gallery",
+  },
+  {
     label: "Resources",
     href: "/resources",
   },

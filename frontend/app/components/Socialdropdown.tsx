@@ -86,13 +86,13 @@ export default function SocialDropdown() {
   }, []);
 
   return (
-    <div ref={wrapRef} className="relative w-full md:w-auto">
+    <div ref={wrapRef} className="relative w-full lg:w-auto">
       
       <button
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gray-950 px-6 py-3 text-sm font-bold text-white shadow-[0_4px_20px_rgba(0,0,0,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-blue-500/30 active:translate-y-0 md:w-auto md:inline-flex"
+        className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gray-950 px-6 py-3 text-sm font-bold text-white shadow-[0_4px_20px_rgba(0,0,0,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-blue-500/30 active:translate-y-0 lg:w-auto lg:inline-flex"
       >
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
         <span className="relative z-10 flex items-center gap-1.5 tracking-wide">
@@ -116,10 +116,10 @@ export default function SocialDropdown() {
       */}
       <div
         role="menu"
-        className={`mt-2 w-full overflow-hidden rounded-xl border border-gray-200/60 bg-white/95 shadow-lg backdrop-blur-2xl transition-all duration-300 ease-out md:absolute md:right-0 md:z-50 md:w-auto md:origin-top-right md:overflow-visible md:shadow-2xl ${
+        className={`mt-2 w-full overflow-hidden rounded-xl border border-gray-200/60 bg-white/95 shadow-lg backdrop-blur-2xl transition-all duration-300 ease-out lg:absolute lg:right-0 lg:z-50 lg:w-auto lg:origin-top-right lg:overflow-visible lg:shadow-2xl ${
           open
-            ? "max-h-96 opacity-100 md:translate-y-0 md:scale-100"
-            : "pointer-events-none max-h-0 opacity-0 md:-translate-y-2 md:scale-95"
+            ? "max-h-96 opacity-100 lg:translate-y-0 lg:scale-100"
+            : "pointer-events-none max-h-0 opacity-0 lg:-translate-y-2 lg:scale-95"
         }`}
       >
         <div className="flex items-center justify-center gap-3 p-3">
