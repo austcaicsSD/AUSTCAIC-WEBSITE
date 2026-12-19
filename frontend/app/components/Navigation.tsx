@@ -51,7 +51,7 @@ export default function Navigation({
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const deskLink = (active: boolean) =>
-    `px-3 lg:px-4 py-2 rounded-xl transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple/40 focus-visible:ring-offset-1 ${
+    `px-2.5 xl:px-4 py-2 rounded-xl transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple/40 focus-visible:ring-offset-1 ${
       active
         ? "bg-white text-brandBlue shadow-[0_2px_10px_rgba(30,58,138,0.10)] ring-1 ring-brandBlue/15"
         : "text-gray-600 hover:text-gray-950 hover:bg-white/70"
@@ -154,7 +154,7 @@ export default function Navigation({
           </Link>
 
           {/* DESKTOP NAVIGATION */}
-          <div className="hidden md:flex items-center md:gap-3 lg:gap-5">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-5">
             <div className="flex items-center gap-1 font-bold text-sm text-gray-600 bg-gray-100/80 border border-gray-200/70 p-1 rounded-2xl shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]">
               <Link href="/" className={deskLink(isActive("/"))}>
                 Home
@@ -232,6 +232,9 @@ export default function Navigation({
               >
                 Culture
               </Link>
+              <Link href="/gallery" className={deskLink(isActive("/gallery"))}>
+                Gallery
+              </Link>
               <Link
                 href="/resources"
                 className={`${deskLink(
@@ -244,7 +247,7 @@ export default function Navigation({
             </div>
 
             {/* RIGHT ACTIONS: AUTH STATE + COMMUNITY DROPDOWN */}
-            <div className="flex items-center gap-2 lg:gap-3">
+            <div className="flex items-center gap-2 xl:gap-3">
               {currentMember && (
                 <Link
                   href="/profile"
@@ -303,7 +306,7 @@ export default function Navigation({
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden relative z-50 flex flex-col justify-center items-center w-10 h-10 bg-gray-100 rounded-xl cursor-pointer hover:bg-gray-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple/40"
+            className="lg:hidden relative z-50 flex flex-col justify-center items-center w-10 h-10 bg-gray-100 rounded-xl cursor-pointer hover:bg-gray-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandPurple/40"
           >
             <span
               className={`w-5 h-0.5 bg-gray-800 rounded-full mb-1.5 transition-all duration-300 origin-center ${
@@ -328,8 +331,10 @@ export default function Navigation({
       <div
         id="mobile-nav"
         ref={menuRef}
-        className={`md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border-b border-gray-200/70 overflow-hidden transition-all duration-500 ease-in-out shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] z-40 ${
-          open ? "max-h-[700px]" : "max-h-0"
+        className={`lg:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-2xl backdrop-saturate-150 border-b border-gray-200/70 transition-all duration-500 ease-in-out shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] z-40 ${
+          open
+            ? "max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
+            : "max-h-0 overflow-hidden"
         }`}
       >
         <div className="flex flex-col px-5 py-6 gap-2">
@@ -458,6 +463,27 @@ export default function Navigation({
             className={mobileLink(isActive("/culture"))}
           >
             Culture
+            <svg
+              className="w-4 h-4 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </Link>
+          <Link
+            href="/gallery"
+            onClick={closeMenu}
+            className={mobileLink(isActive("/gallery"))}
+          >
+            Gallery
             <svg
               className="w-4 h-4 text-gray-400"
               fill="none"
