@@ -9,7 +9,11 @@ export async function generateMetadata({
 }: {
   params: Promise<{ semester: string }>;
 }): Promise<Metadata> {
-  const { semester } = await params;
+  const { semester: raw } = await params;
+  let semester = raw;
+  try {
+    semester = decodeURIComponent(raw);
+  } catch {}
   const label = semesterLabel(semester);
   return {
     title: `Executive Panel — ${label}`,
@@ -22,10 +26,17 @@ export default async function SemesterPanelPage({
 }: {
   params: Promise<{ semester: string }>;
 }) {
-  const { semester } = await params;
+  const { semester: rawSemester } = await params;
+  // Params can arrive percent-encoded (spaces, etc.) and URLs are often typed
+  // in a different case, so decode and match case-insensitively.
+  let semester = rawSemester;
+  try {
+    semester = decodeURIComponent(rawSemester);
+  } catch {}
+  semester = semester.trim();
 
   const rows = await prisma.panelMember.findMany({
-    where: { semester },
+    where: { semester: { equals: semester, mode: "insensitive" } },
     orderBy: [{ orderIndex: "asc" }, { name: "asc" }],
   });
 
@@ -40,5 +51,5 @@ export default async function SemesterPanelPage({
     image: m.imageUrl ?? "/placeholder-user.svg",
   }));
 
-  return <PanelView semesterSlug={semester} members={members} />;
+  return <PanelView semesterSlug={rows[0].semester} members={members} />;
 }

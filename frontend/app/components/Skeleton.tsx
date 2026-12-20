@@ -19,3 +19,18 @@ export function SkeletonPanelCard() {
     </div>
   );
 }
+
+/** Centred title block shared by the Resources and Gallery pages. */
+export function SkeletonPageHero() {
+  return (
+    <div className="flex flex-col items-center px-6 pt-16 pb-14 sm:pt-20 sm:pb-16">
+      <span className="sr-only" role="status">
+        Loading
+      </span>
+      <Skeleton className="h-8 w-44 rounded-full" />
+      <Skeleton className="mt-6 h-14 w-full max-w-2xl rounded-2xl" />
+      <Skeleton className="mt-6 h-6 w-full max-w-xl" />
+      <Skeleton className="mt-3 h-6 w-full max-w-md" />
+    </div>
+  );
+}
