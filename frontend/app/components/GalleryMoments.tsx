@@ -6,32 +6,33 @@ import { defaultGalleryMoments } from "../data/homepage";
 import FadeIn from "./FadeIn";
 import FloatingTechIcons from "./FloatingTechIcons";
 
-// Shared by the home-page carousel and the /gallery page so both show the same photos.
-const isExcludedMoment = (item: GalleryItemData) =>
-  item.id === "eee7f566-5ef4-49dc-b9e5-fe3bc2bfda30" ||
-  item.id === "gm-cse-carnival" ||
-  item.id === "red-shell-cse-carnival" ||
-  item.id === "gm-farewell-2025" ||
-  item.id === "gm-bootcamp-2026" ||
-  item.id === "gm-skillsprint-seminar" ||
-  item.id === "gm-future-proof" ||
-  item.title.toLowerCase().includes("red_shell") ||
-  item.title.toLowerCase().includes("red shell") ||
-  (item.description && (
-    item.description.toLowerCase().includes("red_shell") ||
-    item.description.toLowerCase().includes("red shell")
-  )) ||
-  (item.image && (
-    item.image.includes("eee7f566-5ef4-49dc-b9e5-fe3bc2bfda30") ||
-    item.image.includes("b50419a7-975e-4d12-9d00-27a9e505b730") ||
-    item.image.includes("0be74251-de17-4f7c-8360-28be61c0591c") ||
-    item.image.includes("49130a81-16fa-4403-9f21-855efc81859a") ||
-    item.image.includes("0fa9dae1-5d21-4665-a59d-ae79826d0618")
-  ));
+export default function GalleryMoments({ items }: { items: GalleryItemData[] }) {
+  // Merge database items with curated fallback moments so the carousel is always vibrant
+  // Note: Achievements are relocated to "Our Members, Beyond Tech",
+  // and event flyers/posters are excluded from this photo gallery section.
+  const isExcludedMoment = (item: GalleryItemData) =>
+    item.id === "eee7f566-5ef4-49dc-b9e5-fe3bc2bfda30" ||
+    item.id === "gm-cse-carnival" ||
+    item.id === "red-shell-cse-carnival" ||
+    item.id === "gm-farewell-2025" ||
+    item.id === "gm-bootcamp-2026" ||
+    item.id === "gm-skillsprint-seminar" ||
+    item.id === "gm-future-proof" ||
+    item.title.toLowerCase().includes("red_shell") ||
+    item.title.toLowerCase().includes("red shell") ||
+    (item.description && (
+      item.description.toLowerCase().includes("red_shell") ||
+      item.description.toLowerCase().includes("red shell")
+    )) ||
+    (item.image && (
+      item.image.includes("eee7f566-5ef4-49dc-b9e5-fe3bc2bfda30") ||
+      item.image.includes("b50419a7-975e-4d12-9d00-27a9e505b730") ||
+      item.image.includes("0be74251-de17-4f7c-8360-28be61c0591c") ||
+      item.image.includes("49130a81-16fa-4403-9f21-855efc81859a") ||
+      item.image.includes("0fa9dae1-5d21-4665-a59d-ae79826d0618")
+    ));
 
-
-export function mergeGalleryItems(items: GalleryItemData[]): GalleryItemData[] {
-  return (() => {
+  const galleryList: GalleryItemData[] = (() => {
     const list = [...(items || [])].filter((i) => !isExcludedMoment(i));
     const existingTitles = new Set(
       list.map((i) => i.title.toLowerCase().trim()).filter(Boolean)
@@ -49,11 +50,6 @@ export function mergeGalleryItems(items: GalleryItemData[]): GalleryItemData[] {
     }
     return list;
   })();
-}
-
-export default function GalleryMoments({ items }: { items: GalleryItemData[] }) {
-  // Merge database items with curated fallback moments so the carousel is always vibrant
-  const galleryList = mergeGalleryItems(items);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -133,7 +129,7 @@ export default function GalleryMoments({ items }: { items: GalleryItemData[] }) 
   const current = galleryList[currentIndex];
 
   return (
-    <section id="gallery" className="scroll-mt-24 pt-8 pb-8 px-6 relative z-20 bg-gray-50/50 border-b border-gray-100 overflow-hidden">
+    <section className="pt-8 pb-8 px-6 relative z-20 bg-gray-50/50 border-b border-gray-100 overflow-hidden">
       <FloatingTechIcons variant="gallery" />
       <div className="max-w-6xl mx-auto relative z-10">
         <FadeIn>

@@ -1,58 +1,72 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
-import FadeIn from "@/app/components/FadeIn";
-import GalleryGrid from "@/app/components/GalleryGrid";
+import { groupByEvent, type GalleryPhotoInput } from "@/lib/gallery";
+import { defaultGalleryMoments } from "@/app/data/homepage";
+import EventGallery from "@/app/components/EventGallery";
 
 export const metadata: Metadata = {
   title: "Gallery | AUST Cybersecurity & AI Club",
+  alternates: {
+    canonical: "https://www.austcaic.com/gallery",
+  },
   description:
-    "Photos from AUSTCAIC workshops, ceremonies, bootcamps, competitions and student sessions.",
-  alternates: { canonical: "https://www.austcaic.com/gallery" },
+    "Photos from AUSTCAIC workshops, seminars, competitions and club sessions, arranged event by event.",
 };
 
-export const dynamic = "force-dynamic";
-
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
+// The curated club photos the homepage carousel also shows. They live in the
+// same storage bucket but have no row in the admin gallery.
+const curatedPhotos: GalleryPhotoInput[] = defaultGalleryMoments.map((m) => ({
+  id: m.id,
+  title: m.title,
+  description: m.description ?? null,
+  momentDate: new Date(`1 ${m.date} UTC`),
+  imageUrl: m.image ?? null,
+}));
 
 export default async function GalleryPage() {
   const moments = await prisma.galleryMoment.findMany({
+    where: { imageUrl: { not: null } },
     orderBy: [{ momentDate: "desc" }, { orderIndex: "asc" }],
+    select: {
+      id: true,
+      title: true,
+      description: true,
+      momentDate: true,
+      imageUrl: true,
+    },
   });
 
-  const items = moments.map((m) => ({
-    id: m.id,
-    title: m.title,
-    date: dateFormat.format(m.momentDate),
-    description: m.description ?? undefined,
-    image: m.imageUrl ?? undefined,
-  }));
+  const known = new Set(moments.map((m) => m.imageUrl));
+  const events = groupByEvent(
+    [...moments, ...curatedPhotos.filter((p) => !known.has(p.imageUrl))].sort(
+      (a, b) => b.momentDate.getTime() - a.momentDate.getTime(),
+    ),
+  );
 
   return (
-    <main className="relative z-20 px-6 pt-12 pb-20">
-      <div className="mx-auto max-w-6xl">
-        <FadeIn>
-          <div className="mb-10 text-center">
-            <span className="rounded-full border border-brandBlue/20 bg-brandBlue/10 px-4 py-1.5 text-xs font-black uppercase tracking-widest text-brandBlue">
-              Moments
+    <main className="relative overflow-hidden bg-gray-50/60">
+      <section className="relative px-6 pt-16 pb-12 sm:pt-20 text-center">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="absolute inset-0 bg-[url('/patterns/cubes.png')] opacity-[0.06]" />
+          <div className="absolute -top-32 left-1/2 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-400/20 via-brandPurple/15 to-fuchsia-400/20 blur-3xl" />
+        </div>
+
+        <div className="relative max-w-3xl mx-auto animate-fade-up">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter text-gray-950 leading-[1.05]">
+            Club{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brandBlue to-brandPurple">
+              Gallery
             </span>
-            <h1 className="mt-4 text-4xl font-black tracking-tighter text-gray-900 md:text-5xl">
-              Club{" "}
-              <span className="bg-gradient-to-r from-brandBlue to-brandPurple bg-clip-text text-transparent">
-                Gallery
-              </span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-xl text-base font-medium text-gray-500 sm:text-lg">
-              Visual records of our workshops, ceremonies, team achievements, and
-              student sessions.
-            </p>
-          </div>
-        </FadeIn>
-        <GalleryGrid items={items} />
-      </div>
+          </h1>
+          <p className="mt-6 text-base sm:text-lg md:text-xl text-gray-600 font-medium leading-relaxed">
+            Moments from our workshops, competitions and club sessions.
+          </p>
+        </div>
+      </section>
+
+      <section className="relative px-6 pb-24">
+        <EventGallery events={events} />
+      </section>
     </main>
   );
 }
