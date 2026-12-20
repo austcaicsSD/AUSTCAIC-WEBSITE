@@ -3,11 +3,23 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /** Smoothly scroll to an element id (offset handled by `scroll-mt-*` on targets). */
-export function scrollToId(id: string): boolean {
+const FLASH_IDS = new Set(["mission", "vision"]);
+
+export function scrollToId(id: string, flash = true): boolean {
   const el = document.getElementById(id);
   if (!el) return false;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  // Brief ring pulse so the opened Mission / Vision card is easy to spot.
+  if (flash && !reduce && FLASH_IDS.has(id) && el.animate) {
+    el.animate(
+      [
+        { boxShadow: "0 0 0 0 rgba(99,102,241,0.55)" },
+        { boxShadow: "0 0 0 14px rgba(99,102,241,0)" },
+      ],
+      { duration: 1400, delay: 350, easing: "ease-out" },
+    );
+  }
   return true;
 }
 
@@ -27,7 +39,7 @@ export default function HashScroller() {
       let tries = 0;
       const attempt = () => {
         if (scrollToId(id)) {
-          timers.push(window.setTimeout(() => scrollToId(id), 500));
+          timers.push(window.setTimeout(() => scrollToId(id, false), 500));
         } else if (tries++ < 20) {
           timers.push(window.setTimeout(attempt, 100));
         }

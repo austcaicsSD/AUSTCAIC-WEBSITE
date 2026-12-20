@@ -495,7 +495,7 @@ export default async function Home() {
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
           <FadeIn delay={100} direction="up">
-            <div className="group bg-white/60 backdrop-blur-3xl p-10 sm:p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(29,78,216,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
+            <div id="vision" className="scroll-mt-28 group bg-white/60 backdrop-blur-3xl p-10 sm:p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(29,78,216,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-brandBlue/10 rounded-bl-[100px] -z-10 group-hover:scale-150 transition-transform duration-700"></div>
               <div className="w-20 h-20 bg-white shadow-md text-brandBlue rounded-2xl flex items-center justify-center mb-8 border border-gray-100 group-hover:rotate-12 transition-transform duration-500">
                 <svg
@@ -538,7 +538,7 @@ export default async function Home() {
           </FadeIn>
 
           <FadeIn delay={300} direction="up">
-            <div className="group bg-white/60 backdrop-blur-3xl p-10 sm:p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(139,92,246,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
+            <div id="mission" className="scroll-mt-28 group bg-white/60 backdrop-blur-3xl p-10 sm:p-12 rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_80px_rgba(139,92,246,0.15)] hover:-translate-y-3 transition-all duration-500 h-full relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-brandPurple/10 rounded-bl-[100px] -z-10 group-hover:scale-150 transition-transform duration-700"></div>
               <div className="w-20 h-20 bg-white shadow-md text-brandPurple rounded-2xl flex items-center justify-center mb-8 border border-gray-100 group-hover:-rotate-12 transition-transform duration-500">
                 <svg
@@ -587,7 +587,7 @@ export default async function Home() {
       <MiniCTF />
 
       {/* ================= 10. FEATURED PROJECTS ================= */}
-      <section className="pt-6 pb-8 px-6 relative z-20">
+      <section id="projects" className="scroll-mt-24 pt-6 pb-8 px-6 relative z-20">
         <FloatingTechIcons variant="featured-projects" />
         <div className="max-w-6xl mx-auto relative z-10">
           <FadeIn>
